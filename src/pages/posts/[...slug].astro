@@ -1,0 +1,10 @@
+---
+import PostPage from "@components/ArticlePage.astro";
+import { getSortedPosts } from "@utils/content-utils";
+import legacyPaths from "@/legacy-paths.json";
+export async function getStaticPaths() {
+ return (await getSortedPosts()).filter(entry => !(entry.slug in legacyPaths)).map(entry => ({params:{slug:entry.slug}, props:{entry}}));
+}
+const { entry } = Astro.props;
+---
+<PostPage entry={entry} />
