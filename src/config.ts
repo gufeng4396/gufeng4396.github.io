@@ -5,7 +5,6 @@ import type {
 	ProfileConfig,
 	SiteConfig,
 } from "./types/config";
-import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
 	title: "Mizu's ink",
@@ -34,14 +33,10 @@ export const siteConfig: SiteConfig = {
 
 export const navBarConfig: NavBarConfig = {
 	links: [
-		LinkPreset.Home,
-		LinkPreset.Archive,
-		LinkPreset.About,
-		{
-			name: "GitHub",
-			url: "https://github.com/gufeng4396", // Internal links should not include the base path, as it is automatically added
-			external: true, // Show an external link icon and will open in a new tab
-		},
+		{ name: "首頁", url: "/" },
+		{ name: "歸檔", url: "/archive/" },
+		{ name: "Mizu Lab", url: "/lab/" },
+		{ name: "關於", url: "/about/" },
 	],
 };
 

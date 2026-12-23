@@ -68,6 +68,9 @@ importers:
       astro-icon:
         specifier: ^1.2.0
         version: 1.2.0
+      fflate:
+        specifier: ^0.8.2
+        version: 0.8.4
       hastscript:
         specifier: ^9.0.3
         version: 9.0.3

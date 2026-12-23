@@ -1,0 +1,15 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { url } from "@utils/url-utils";
+---
+<MainGridLayout title="墨水的另一面" lang="zh_TW">
+	<meta slot="head" name="robots" content="noindex" />
+	<section class="ink-card ink-section" data-pagefind-ignore>
+		<h1 class="ink-heading">墨水的另一面</h1>
+		<p>歡迎。窗外的城市還在，只是夜把顏色借走了。</p>
+		<ul class="other-journal">
+			<li><a href={url("/other-side/window/")}>窗外的第十三盞燈 <span aria-hidden="true">↗</span></a></li>
+			<li><a href={url("/other-side/tide/")}>紙背的潮汐 <span aria-hidden="true">↗</span></a></li>
+		</ul>
+	</section>
+</MainGridLayout>

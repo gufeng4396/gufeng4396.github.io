@@ -1,0 +1,24 @@
+.atlas {
+	.atlas-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+	.zoom { display: flex; align-items: center; gap: .3rem; margin-inline-start: auto; }
+	output { width: 3rem; text-align: center; font: .78rem ui-monospace, monospace; }
+	#star-help { font-size: .8rem; margin: .65rem 0; }
+	.sky { position: relative; height: clamp(20rem, 52vw, 33rem); overflow: hidden; touch-action: none; background: radial-gradient(ellipse at 78% 22%, oklch(.32 .075 var(--hue)), transparent 68%), #101c31; border: 1px solid var(--ink-line); border-radius: .5rem; cursor: grab; isolation: isolate; user-select: none; }
+	.sky.dragging { cursor: grabbing; }
+	.sky:focus-visible { outline: 2px solid var(--ink-accent); outline-offset: 2px; }
+	.sky-world, svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+	svg { pointer-events: none; }
+	.dust { fill: #b3cfe79c; }
+	.cluster-line { stroke: #6d9aaea0; stroke-width: 1; }
+	.tag-line { stroke: #bce7ddac; stroke-width: 1; stroke-dasharray: 3 4; }
+	.cluster-name, .star { position: absolute; transform: translate(-50%, -50%); }
+	.cluster-name { color: #c5daec; font: .64rem ui-monospace, monospace; white-space: nowrap; pointer-events: none; max-width: 30%; overflow: hidden; text-overflow: ellipsis; }
+	.star { color: #bdfff3; font-size: 1.1rem; line-height: 1; width: 2.75rem; height: 2.75rem; border-radius: 50%; text-shadow: 0 0 .7rem #8deccc; }
+	.star:hover, .star[aria-pressed="true"], .star:focus-visible { background: #d6fffb2c; outline: 1px solid #a1f4e6; }
+	.star-card { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; padding: 1rem; margin-top: .6rem; }
+	.star-card > div { flex: 1 0 55%; }
+	.star-card h2 { margin: .2rem 0; font-weight: 650; }
+	.star-card p { font-size: .85rem; }
+}
+
+.other-side .atlas .sky { filter: grayscale(1); }
