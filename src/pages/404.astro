@@ -1,0 +1,11 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { url } from "@utils/url-utils";
+---
+
+<MainGridLayout title="找不到頁面">
+    <div class="card-base px-9 py-6">
+        <h1 class="text-2xl font-bold">找不到頁面</h1>
+        <a class="mt-4 inline-block underline" href={url("/")}>回到首頁</a>
+    </div>
+</MainGridLayout>
