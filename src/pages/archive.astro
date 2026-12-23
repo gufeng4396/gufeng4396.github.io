@@ -1,14 +1,11 @@
 ---
-import ArchivePanel from "@components/ArchivePanel.svelte";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
+import "@components/ink/constellation.css";
+import ArchiveViews from "@components/ink/ArchiveViews.svelte";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getSortedPostsList } from "../utils/content-utils";
+import { getExplorablePosts } from "@utils/explorable-posts";
 
-const sortedPostsList = await getSortedPostsList();
+const posts = await getExplorablePosts();
 ---
-
-<MainGridLayout title={i18n(I18nKey.archive)}>
-    <ArchivePanel sortedPosts={sortedPostsList} client:only="svelte"></ArchivePanel>
+<MainGridLayout title="歸檔" lang="zh_TW">
+	<ArchiveViews {posts} client:load />
 </MainGridLayout>
-
