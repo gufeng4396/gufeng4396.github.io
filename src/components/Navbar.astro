@@ -24,13 +24,13 @@ let links: NavBarLink[] = navBarConfig.links.map(
     <div class:list={[
         className,
         "mizu-nav-inner"]}>
-        <a href={url('/')} class="btn-plain scale-animation rounded-lg h-[3.25rem] px-2 md:px-3 font-bold active:scale-95">
+        <a href={url('/')} class="mizu-nav-brand btn-plain scale-animation rounded-lg h-[3.25rem] px-2 md:px-3 font-bold active:scale-95">
             <div class="flex flex-row text-[var(--ink-fg)] items-center text-md whitespace-nowrap">
                 <Icon name="material-symbols:home-outline-rounded" class="text-[1.35rem] mr-2 text-[var(--ink-accent)]" />
                 {siteConfig.title}
             </div>
         </a>
-        <div class="hidden md:flex">
+        <nav class="mizu-nav-links hidden md:flex" aria-label="主导航">
             {links.map((l) => {
                 return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null} rel={l.external ? "noopener noreferrer" : undefined}
                           class="btn-plain scale-animation rounded-lg h-11 font-medium px-3 active:scale-95"
@@ -41,8 +41,8 @@ let links: NavBarLink[] = navBarConfig.links.map(
                     </div>
                 </a>;
             })}
-        </div>
-        <div class="flex items-center">
+        </nav>
+        <div class="mizu-nav-tools flex items-center">
             {profileConfig.avatar && <button type="button" data-ink-portrait class="mizu-mini-portrait md:hidden"
                 title="有些门需要敲三次" aria-label="作者头像，快速按三次切换里世界">
                 <img src={url(profileConfig.avatar)} alt="" width="28" height="28" />
@@ -65,31 +65,70 @@ let links: NavBarLink[] = navBarConfig.links.map(
 </div>
 
 <script>
-const panels = [
-	["display-setting", ["display-settings-switch"]],
-	["nav-menu-panel", ["nav-menu-switch"]],
-	["search-panel", ["search-bar", "search-switch"]],
-] as const;
+const header = document.querySelector<HTMLElement>(".mizu-header");
+if (header && !header.hasAttribute("data-nav-ready")) {
+	header.setAttribute("data-nav-ready", "");
+	const topZone = 64;
+	const directionThreshold = 14;
+	const panels = [
+		["display-setting", ["display-settings-switch"]],
+		["nav-menu-panel", ["nav-menu-switch"]],
+		["search-panel", ["search-bar", "search-switch"]],
+	] as const;
+	let lastPosition = Math.max(0, window.scrollY);
+	let turnPosition = lastPosition;
+	let direction = 0;
+	let frame = 0;
 
-document.addEventListener("click", (event) => {
-	if (!(event.target instanceof Element)) return;
-	for (const [id, controls] of panels) {
-		const panel = document.getElementById(id);
-		if (event.target.closest(`#${id}`)) continue;
-		const control = controls.find((item) => (event.target as Element).closest(`#${item}`));
-		if (control && (id === "display-setting" || id === "nav-menu-panel")) {
-			panel?.classList.toggle("float-panel-closed");
-		} else if (!control) {
-			panel?.classList.add("float-panel-closed");
+	const showHeader = () => {
+		header.removeAttribute("data-nav-hidden");
+		lastPosition = Math.max(0, window.scrollY);
+		turnPosition = lastPosition;
+		direction = 0;
+	};
+
+	const updateHeader = () => {
+		frame = 0;
+		const position = Math.max(0, window.scrollY);
+		if (position <= topZone || document.documentElement.classList.contains("is-changing")) {
+			showHeader();
+			return;
 		}
-	}
-});
+		const nextDirection = Math.sign(position - lastPosition);
+		if (nextDirection && nextDirection !== direction) {
+			direction = nextDirection;
+			turnPosition = lastPosition;
+		}
+		if (Math.abs(position - turnPosition) >= directionThreshold) {
+			header.toggleAttribute("data-nav-hidden", direction > 0);
+		}
+		lastPosition = position;
+	};
 
-document.addEventListener("astro:page-load", () => {
-	for (const [id] of panels) {
-		document.getElementById(id)?.classList.add("float-panel-closed");
-	}
-});
+	window.addEventListener("scroll", () => {
+		if (!frame) frame = requestAnimationFrame(updateHeader);
+	}, { passive: true });
+	window.addEventListener("pageshow", showHeader);
+	document.addEventListener("click", ({ target }) => {
+		if (!(target instanceof Element)) return;
+		for (const [id, controls] of panels) {
+			const panel = document.getElementById(id);
+			if (target.closest(`#${id}`)) continue;
+			const isControl = controls.some((item) => target.closest(`#${item}`));
+			if (isControl && id !== "search-panel") {
+				panel?.classList.toggle("float-panel-closed");
+			} else if (!isControl) {
+				panel?.classList.add("float-panel-closed");
+			}
+		}
+	});
+	document.addEventListener("astro:page-load", () => {
+		showHeader();
+		for (const [id] of panels) {
+			document.getElementById(id)?.classList.add("float-panel-closed");
+		}
+	});
+}
 
 if (import.meta.env.PROD && !window.pagefind) {
 	const scriptUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pagefind/pagefind.js`;

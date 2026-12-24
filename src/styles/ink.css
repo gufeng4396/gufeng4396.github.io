@@ -10,6 +10,7 @@
 	--page-width: clamp(112rem, 86vw, 140rem);
 	--page-gutter: clamp(1rem, 2.6vw, 3rem);
 	--page-span: min(var(--page-width), 100% - 2 * var(--page-gutter));
+	--mizu-nav-height: 4.75rem;
 	--page-bg: oklch(.961 .014 var(--hue));
 	--page-grain: radial-gradient(var(--ink-line) .5px, transparent .6px);
 	--page-grain-size: 6px 6px;
@@ -41,12 +42,57 @@ body { background-image: var(--page-grain); background-size: var(--page-grain-si
 	position: sticky;
 	top: 0;
 	z-index: 60;
-	background: color-mix(in oklch, var(--card-bg) 94%, transparent);
-	border-bottom: 1px solid var(--ink-line);
-	backdrop-filter: blur(14px);
+	min-height: var(--mizu-nav-height);
+	padding-block: .6rem;
+	transition: transform .26s cubic-bezier(.22, .61, .36, 1), opacity .2s ease;
 }
+body:has(#mizu-page[data-cover-nav]) .mizu-header {
+	margin-bottom: calc(-1 * var(--mizu-nav-height));
+}
+.mizu-header[data-nav-hidden]:not(:has(:focus-visible, input:focus, :is(#search-panel, #display-setting, #nav-menu-panel):not(.float-panel-closed), #light-dark-panel:hover)) {
+	transform: translateY(calc(-100% - .7rem));
+	opacity: 0;
+	pointer-events: none;
+}
+.mizu-header:has(:focus-visible) { transition-duration: 0ms; }
 .mizu-nav { width: var(--page-span); margin-inline: auto; }
-.mizu-nav-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .15rem; min-height: 4.25rem; }
+.mizu-nav-inner {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .15rem;
+	min-height: calc(var(--mizu-nav-height) - 1.2rem);
+	padding-inline: clamp(.3rem, .7vw, .85rem);
+}
+.mizu-nav-inner::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border: 1px solid color-mix(in oklch, var(--ink-line) 68%, transparent);
+	border-radius: 1.05rem;
+	background: var(--card-bg);
+	box-shadow: 0 .3rem 1.3rem color-mix(in oklch, var(--ink-fg) 11%, transparent);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+	.mizu-nav-inner::before {
+		background: color-mix(in oklch, var(--card-bg) 76%, transparent);
+		-webkit-backdrop-filter: blur(16px) saturate(1.25);
+		backdrop-filter: blur(16px) saturate(1.25);
+	}
+}
+.mizu-nav-inner > .float-panel {
+	position: absolute;
+	top: calc(100% + .5rem);
+	max-inline-size: calc(100% - 1rem);
+}
+@media (min-width: 48rem) {
+	.mizu-nav-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+	.mizu-nav-brand { justify-self: start; }
+	.mizu-nav-tools { justify-self: end; }
+	.mizu-nav-links { gap: .15rem; }
+}
 .mizu-skip { position: fixed; z-index: 1000; top: .5rem; left: .5rem; transform: translateY(-200%); background: var(--card-bg); padding: .7rem; }
 .mizu-skip:focus { transform: none; }
 .mizu-grid { display: grid; grid-template-columns: clamp(13rem, 15vw, 17rem) minmax(0, 1fr); gap: clamp(1.15rem, 1.65vw, 1.8rem); align-items: start; width: var(--page-span); margin: 1.65rem auto 2.25rem; }

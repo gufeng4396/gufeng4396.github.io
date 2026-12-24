@@ -20,11 +20,12 @@ interface Props {
 
 const { title, description, lang, setOGTypeArticle, headings = [], immersive = false, feed = false } = Astro.props;
 const showOutline = siteConfig.toc.enable && headings.length > 0;
+const showCityBanner = !Astro.slots.has("banner") && siteConfig.banner.enable && !immersive;
 ---
 <Layout {title} {description} {lang} {setOGTypeArticle}>
 	<slot slot="head" name="head" />
-	<div id="mizu-page" class="transition-swup-fade" data-page-lang={lang?.replace("_", "-") || siteConfig.lang.replace("_", "-")}>
-		{Astro.slots.has("banner") ? <slot name="banner" /> : siteConfig.banner.enable && !immersive &&
+	<div id="mizu-page" class="transition-swup-fade" data-cover-nav={showCityBanner && feed || undefined} data-page-lang={lang?.replace("_", "-") || siteConfig.lang.replace("_", "-")}>
+		{Astro.slots.has("banner") ? <slot name="banner" /> : showCityBanner &&
 			<CityBanner image={url(siteConfig.banner.src)} full={feed} title={siteConfig.title} subtitle={siteConfig.subtitle} client:load />}
 		<div class:list={["mizu-grid", { "mizu-feed": feed, "mizu-immersive": immersive, "mizu-with-outline": showOutline }]}>
 			<main id="swup-container" tabindex="-1" aria-labelledby={setOGTypeArticle ? "article-title" : undefined}>
