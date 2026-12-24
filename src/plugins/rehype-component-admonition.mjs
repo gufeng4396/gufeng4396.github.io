@@ -1,6 +1,14 @@
 /// <reference types="mdast" />
 import { h } from "hastscript";
 
+const titles = {
+	note: "说明",
+	tip: "提示",
+	important: "重要",
+	caution: "注意",
+	warning: "警告",
+};
+
 /**
  * Creates an admonition component.
  *
@@ -27,7 +35,7 @@ export function AdmonitionComponent(properties, children, type) {
 	}
 
 	return h("blockquote", { class: `admonition bdm-${type}` }, [
-		h("span", { class: "bdm-title" }, label ? label : type.toUpperCase()),
+		h("span", { class: "bdm-title" }, label ?? titles[type]),
 		...children,
 	]);
 }
