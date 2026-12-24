@@ -10,8 +10,10 @@ import Tag from "./Tags.astro";
 interface Props {
 	class?: string;
 	headings?: MarkdownHeading[];
+	expanded?: boolean;
 }
 
+const { expanded = false } = Astro.props;
 const className = Astro.props.class;
 const posts = (await getExplorablePosts()).map(({ title, url }) => ({ title, url }));
 ---
@@ -20,8 +22,8 @@ const posts = (await getExplorablePosts()).map(({ title, url }) => ({ title, url
         <Profile />
         <FishingPond {posts} secretUrl={url("/other-side/window/")} client:load />
     </div>
-    <div id="sidebar-sticky" class="transition-all duration-700 flex flex-col w-full gap-4 top-4 sticky top-4">
-        <Categories class="onload-animation" style="animation-delay: 150ms"></Categories>
-        <Tag class="onload-animation" style="animation-delay: 200ms"></Tag>
+    <div class:list={["flex flex-col w-full gap-4", { "sticky top-4": !expanded }]}>
+        <Categories {expanded} class="onload-animation" style="animation-delay: 150ms" />
+        <Tag {expanded} class="onload-animation" style="animation-delay: 200ms" />
     </div>
 </div>

@@ -81,7 +81,7 @@ onMount(() => {
 {/if}
 
 <style>
-	.other-notice { position: fixed; z-index: 70; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 1rem; padding: .5rem .65rem .5rem 1rem; border: 1px solid var(--ink-line); border-radius: .7rem; background: var(--card-bg); box-shadow: 0 .5rem 2rem #0003; color: var(--ink-fg); }
+	.other-notice { position: fixed; z-index: 70; right: var(--floating-right); bottom: calc(var(--floating-bottom) + var(--floating-size) + .6rem); display: flex; align-items: center; gap: 1rem; padding: .5rem .65rem .5rem 1rem; border: 1px solid var(--ink-line); border-radius: .7rem; background: var(--card-bg); box-shadow: 0 .5rem 2rem #0003; color: var(--ink-fg); }
 	.other-notice strong, .other-notice a { display: block; font-size: .8rem; }
 	.other-notice a { text-decoration: underline; text-underline-offset: .18em; }
 	.ink-transition { position: fixed; inset: 0; z-index: 150; pointer-events: none; animation: clear-ink .94s both; }

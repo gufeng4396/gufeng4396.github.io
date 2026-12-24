@@ -1,6 +1,5 @@
 ---
 import CityBanner from "@components/ink/CityBanner.svelte";
-import { Icon } from "astro-icon/components";
 import Footer from "@components/Footer.astro";
 import SideBar from "@components/widget/SideBar.astro";
 import TOC from "@components/widget/TOC.astro";
@@ -32,7 +31,7 @@ const showOutline = siteConfig.toc.enable && headings.length > 0;
 				<slot />
 			</main>
 			{!immersive && <aside class="mizu-sidebar" aria-label="博客侧栏">
-				<SideBar />
+				<SideBar expanded={setOGTypeArticle} />
 			</aside>}
 			{showOutline && <aside class="mizu-outline">
 				<nav id="toc" class="ink-card toc-card" aria-label="文章目录">
@@ -41,7 +40,6 @@ const showOutline = siteConfig.toc.enable && headings.length > 0;
 				</nav>
 			</aside>}
 		</div>
-		<div class="mizu-footer-controls"><a class="ink-button" href="#mizu-top" data-no-swup><Icon name="material-symbols:keyboard-arrow-up-rounded" /> 回到顶部</a></div>
 		<Footer />
 	</div>
 </Layout>

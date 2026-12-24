@@ -1,10 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import path from "node:path";
-import legacyPostCovers from "@/legacy-post-covers.json";
-import { getDir, getPostUrlBySlug } from "@utils/url-utils";
+import { getPostUrlBySlug } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
-import ImageWrapper from "./misc/ImageWrapper.astro";
 import PostMetadata from "./PostMeta.astro";
 
 interface Props {
@@ -12,34 +9,28 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, published, updated, tags, category, image, description } = entry.data;
+const { title, published, updated, tags, category, description } = entry.data;
 const href = getPostUrlBySlug(entry.slug);
-const cover = image || (legacyPostCovers as Record<string, string>)[entry.slug];
 const { remarkPluginFrontmatter } = await entry.render();
 ---
 
-<article class:list={["mizu-post-card", { "mizu-post-illustrated": cover }]}>
-    {cover && <ImageWrapper src={cover} basePath={path.join("content/posts/", getDir(entry.id))}
-        class="mizu-post-art" loading="lazy" />}
-    <div class="mizu-post-copy">
-        <h3><a href={href} class="mizu-post-title">{title}</a></h3>
-        <PostMetadata {published} {updated} {tags} {category} hideUpdateDate={true} class="mizu-post-meta" />
-        {(description || remarkPluginFrontmatter.excerpt) && <p class="mizu-post-summary">
-            {description || remarkPluginFrontmatter.excerpt}
-        </p>}
-        <p class="mizu-post-time">
-            <Icon name="material-symbols:schedule-rounded" aria-hidden="true" />约 {remarkPluginFrontmatter.minutes} 分钟
-        </p>
-    </div>
+<article class="mizu-post-card">
+    <h3><a href={href} class="mizu-post-title">{title}</a></h3>
+    <PostMetadata {published} {updated} {tags} {category} hideUpdateDate={true} class="mizu-post-meta" />
+    {(description || remarkPluginFrontmatter.excerpt) && <p class="mizu-post-summary">
+        {description || remarkPluginFrontmatter.excerpt}
+    </p>}
+    <p class="mizu-post-time">
+        <Icon name="material-symbols:schedule-rounded" aria-hidden="true" />约 {remarkPluginFrontmatter.minutes} 分钟
+    </p>
 </article>
 
 <style>
     .mizu-post-card {
         position: relative;
-        display: grid;
-        align-content: start;
-        gap: .85rem;
-        padding: .75rem;
+        display: flex;
+        flex-direction: column;
+        padding: clamp(1rem, 1.75vw, 1.65rem);
         min-width: 0;
         background: var(--card-bg);
         border: 1px solid var(--ink-line);
@@ -51,17 +42,6 @@ const { remarkPluginFrontmatter } = await entry.render();
         border-color: color-mix(in oklch, var(--ink-accent) 35%, var(--ink-line));
         box-shadow: 0 .45rem 1.4rem color-mix(in oklch, var(--ink-fg) 7%, transparent);
     }
-    .mizu-post-card :global(.mizu-post-art) {
-        border-radius: .52rem;
-        aspect-ratio: 16 / 8;
-        background: var(--ink-wash);
-    }
-    .mizu-post-copy {
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        padding: .2rem .35rem .4rem;
-    }
     h3 { color: var(--ink-fg); line-height: 1.2; font-size: clamp(1.3rem, 1.08rem + .6vw, 1.95rem); font-weight: 700; overflow-wrap: break-word; text-wrap: pretty; }
     .mizu-post-title::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-large); }
     .mizu-post-title:hover { color: var(--ink-accent); }
@@ -72,9 +52,4 @@ const { remarkPluginFrontmatter } = await entry.render();
     .mizu-post-card :global(.mizu-post-meta a) { position: relative; }
     .mizu-post-summary { color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.55; }
     .mizu-post-time { display: flex; align-items: center; gap: .35rem; padding-top: .55rem; margin-top: auto; color: var(--ink-muted); font-size: .8rem; }
-    @container post-list (min-width: 36rem) {
-        .mizu-post-illustrated { grid-template-columns: clamp(9rem, 30%, 15rem) minmax(0, 1fr); align-content: stretch; }
-        .mizu-post-card :global(.mizu-post-art) { aspect-ratio: auto; min-height: clamp(9.5rem, 12vw, 12rem); }
-        .mizu-post-card :global(.mizu-post-art img) { position: absolute; inset: 0; }
-    }
 </style>
