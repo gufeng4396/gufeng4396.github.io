@@ -1,5 +1,4 @@
 ---
-import path from "node:path";
 import type { CollectionEntry } from "astro:content";
 import ArticleHero from "@components/ink/ArticleHero.astro";
 import ArticleExperiments from "@components/lab/ArticleExperiments.astro";
@@ -7,11 +6,10 @@ import TOC from "@components/widget/TOC.astro";
 import License from "@components/misc/License.astro";
 import Markdown from "@components/misc/Markdown.astro";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getDir, getPostUrlBySlug } from "@utils/url-utils";
+import { getPostUrlBySlug } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 import { licenseConfig } from "src/config";
 import { profileConfig, siteConfig } from "@/config";
-import legacyPostCovers from "@/legacy-post-covers.json";
 import { getPaperAge, paperLabels } from "@utils/paper-age";
 import { formatDateToYYYYMMDD } from "@utils/date-utils";
 
@@ -25,7 +23,6 @@ const firstLevel = Math.min(...allHeadings.map(({ depth }) => depth));
 const headings = allHeadings.filter(({ depth }) => depth < firstLevel + siteConfig.toc.depth);
 const paperDate = new Date(Math.max(entry.data.published.getTime(), entry.data.updated?.getTime() ?? 0));
 const paperAge = getPaperAge(paperDate);
-const cover = entry.data.image || (legacyPostCovers as Record<string, string>)[entry.slug];
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -42,15 +39,12 @@ const jsonLd = {
 	inLanguage: entry.data.lang
 		? entry.data.lang.replace("_", "-")
 		: siteConfig.lang.replace("_", "-"),
-	// TODO include cover image here
 };
 ---
 <MainGridLayout title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
     <ArticleHero slot="banner"
         title={entry.data.title}
-        cover={cover}
-        coverBasePath={path.join("content/posts/", getDir(entry.id))}
         published={entry.data.published}
         updated={entry.data.updated}
         tags={entry.data.tags}

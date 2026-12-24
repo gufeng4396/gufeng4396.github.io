@@ -242,11 +242,3 @@ article-outline { display: block; }
 	.mizu-nav-inner :is(#display-settings-switch, #nav-menu-switch, #scheme-switch, #search-switch) { width: 2.5rem; }
 }
 fieldset.lab-demo { min-width: 0; }
-
-@media (min-width: 106rem) {
-	.mizu-post-list {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1rem;
-	}
-}

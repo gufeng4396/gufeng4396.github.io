@@ -1,11 +1,8 @@
 ---
 import PostMetadata from "@components/PostMeta.astro";
-import ImageWrapper from "@components/misc/ImageWrapper.astro";
 
 interface Props {
 	title: string;
-	cover?: string;
-	coverBasePath: string;
 	published: Date;
 	updated?: Date;
 	tags: string[];
@@ -14,53 +11,87 @@ interface Props {
 	minutes: number;
 }
 
-const { title, cover, coverBasePath, published, updated, tags, category, words, minutes } = Astro.props;
+const { title, published, updated, tags, category, words, minutes } = Astro.props;
 ---
+
 <header class="article-hero">
-	<div class:list={["article-hero-wrap", { "article-hero-illustrated": cover }]}>
-		<div class="article-hero-copy">
-			<h1 id="article-title" data-pagefind-body data-pagefind-weight="10" data-pagefind-meta="title">{title}</h1>
-			<PostMetadata class="article-hero-meta" {published} {updated} {tags} {category} />
-			<p class="article-hero-stats" data-pagefind-ignore>{words} 字<span aria-hidden="true"> · </span>约 {minutes} 分钟</p>
-		</div>
-		{cover && <ImageWrapper id="post-cover" src={cover} basePath={coverBasePath} fit="contain" loading="eager" class="article-hero-art" />}
+	<div class="article-hero-ink" aria-hidden="true"></div>
+	<div class="article-hero-wrap">
+		<h1 id="article-title" data-pagefind-body data-pagefind-weight="10" data-pagefind-meta="title">{title}</h1>
+		<PostMetadata class="article-hero-meta" {published} {updated} {tags} {category} />
+		<p class="article-hero-stats" data-pagefind-ignore>{words} 字<span aria-hidden="true"> · </span>约 {minutes} 分钟</p>
 	</div>
 </header>
 
 <style>
 	.article-hero {
+		--wash: color-mix(in oklch, var(--ink-accent) 26%, transparent);
+		--wash-soft: color-mix(in oklch, var(--ink-accent) 14%, transparent);
+		--ripple: color-mix(in oklch, var(--ink-accent) 24%, transparent);
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
 		background:
-			linear-gradient(to top, var(--page-bg), transparent 40%),
-			radial-gradient(ellipse at 80% 10%, var(--ink-wash), transparent 72%);
+			linear-gradient(to top, var(--page-bg), transparent 56%),
+			linear-gradient(120deg, var(--card-bg), var(--ink-wash));
+	}
+	.article-hero-ink {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+		mask-image: linear-gradient(100deg, transparent 21%, #000 72%),
+			linear-gradient(to top, transparent, #000 27%);
+		mask-composite: intersect;
+	}
+	.article-hero-ink::before,
+	.article-hero-ink::after {
+		content: "";
+		position: absolute;
+		inset: -32% -4% -32% 18%;
+		transform-origin: 72% 55%;
+	}
+	.article-hero-ink::before {
+		background:
+			radial-gradient(ellipse at 71% 45%, var(--wash) 2%, transparent 39%),
+			radial-gradient(ellipse at 60% 63%, var(--wash-soft) 4%, transparent 46%),
+			radial-gradient(ellipse at 81% 54%, var(--wash-soft), transparent 42%);
+		animation: ink-spread 3.2s cubic-bezier(.18, .65, .24, 1) both;
+	}
+	.article-hero-ink::after {
+		background:
+			repeating-radial-gradient(ellipse at 73% 54%, transparent 0 10px, var(--ripple) 11px, transparent 12px 20px);
+		mask-image: radial-gradient(ellipse at 75% 55%, transparent 5%, #000 18%, transparent 63%);
+		animation: ink-spread 4s cubic-bezier(.18, .65, .24, 1) both;
+	}
+	@keyframes ink-spread {
+		from { opacity: .2; transform: translate(2%, -2%) scale(.87); }
+		to { opacity: 1; transform: none; }
 	}
 	.article-hero-wrap {
-		width: min(var(--page-span), 102rem);
+		position: relative;
+		width: var(--page-span);
 		margin-inline: auto;
-		padding-block: clamp(1.6rem, 3vw, 3rem) clamp(.8rem, 1.8vw, 1.6rem);
-		display: grid;
-		align-items: center;
-		gap: clamp(1.2rem, 3vw, 3.5rem);
+		padding-block: clamp(2.35rem, 4.5vw, 5rem) clamp(1.85rem, 3.4vw, 3.8rem);
 	}
-	.article-hero-illustrated { grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); }
-	.article-hero-copy { min-width: 0; }
+	.article-hero-wrap::before {
+		content: "";
+		display: block;
+		width: 2.65rem;
+		height: 2px;
+		margin-bottom: .9rem;
+		border-radius: 1px;
+		background: var(--ink-accent);
+	}
 	h1 {
-		max-width: 24ch;
+		max-inline-size: 27ch;
+		margin: 0 0 1rem;
 		font-size: clamp(2.35rem, 5vw, 5rem);
 		font-weight: 720;
 		line-height: 1.1;
 		letter-spacing: -.035em;
-		overflow-wrap: anywhere;
-		text-wrap: balance;
-		margin: 0 0 1.15rem;
-	}
-	.article-hero :global(.article-hero-art) {
-		aspect-ratio: 16 / 9;
-		width: 100%;
-		max-height: 23rem;
-		border-radius: var(--radius-large);
-		border: 1px solid var(--ink-line);
-		background: radial-gradient(ellipse, var(--ink-wash), var(--card-bg));
-		box-shadow: 0 .65rem 2rem color-mix(in oklch, var(--ink-fg) 13%, transparent);
+		overflow-wrap: break-word;
+		text-wrap: pretty;
 	}
 	.article-hero :global(.article-hero-meta) { gap: .45rem 1rem; }
 	.article-hero :global(.article-hero-meta .meta-icon) {
@@ -70,7 +101,12 @@ const { title, cover, coverBasePath, published, updated, tags, category, words, 
 	.article-hero :global(.article-hero-meta .meta-icon svg) { font-size: .92rem; }
 	.article-hero-stats { font-size: .85rem; margin-top: .75rem; color: var(--ink-muted); }
 	@media (max-width: 48rem) {
-		.article-hero-illustrated { grid-template-columns: minmax(0, 1fr); }
-		.article-hero :global(.article-hero-art) { max-height: 15rem; }
+		.article-hero-ink { opacity: .72; }
+		.article-hero-ink::before, .article-hero-ink::after { inset-inline: -65% -25%; }
 	}
+	@media (prefers-reduced-motion: reduce) {
+		.article-hero-ink::before, .article-hero-ink::after { animation: none; }
+	}
+	:global([data-ink-motion="off"]) .article-hero-ink::before,
+	:global([data-ink-motion="off"]) .article-hero-ink::after { animation: none; }
 </style>
