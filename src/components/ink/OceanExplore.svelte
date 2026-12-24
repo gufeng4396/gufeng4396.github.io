@@ -23,7 +23,7 @@ let surface: HTMLDivElement;
 $: bottles = posts.slice(batch * positions.length, (batch + 1) * positions.length)
 	.map((post, index) => ({
 		post,
-		topic: post.tags.find((tag) => /\D/.test(tag)) || post.category || "札記",
+		topic: post.tags.find((tag) => /\D/.test(tag)) || post.category || "札记",
 		x: positions[index][0],
 		y: positions[index][1],
 	}));
@@ -61,11 +61,11 @@ function changeBatch() {
 		<div>
 			<p class="ocean-kicker">404 <span>·</span> LOST IN THE OCEAN</p>
 			<h1 id="ocean-title">海底迷航</h1>
-			<p>這頁沉進了海裡。浮起來的墨水瓶裡，還留著一些文章。</p>
+			<p>这页沉进了海里。浮起来的墨水瓶里，还留著一些文章。</p>
 		</div>
-		<a class="surface-link" href={homeUrl}>↑ 回到首頁</a>
+		<a class="surface-link" href={homeUrl}>↑ 回到首页</a>
 	</header>
-	<div class="sea" bind:this={surface} role="application" tabindex="0" aria-label="咸魚探索區" aria-describedby="ocean-instructions" onkeydown={keys}>
+	<div class="sea" bind:this={surface} role="application" tabindex="0" aria-label="咸鱼探索区" aria-describedby="ocean-instructions" onkeydown={keys}>
 		<svg class="ocean-scape" viewBox="0 0 800 390" preserveAspectRatio="none" aria-hidden="true">
 			<defs>
 				<pattern id="sea-grain" width="27" height="23" patternUnits="userSpaceOnUse">
@@ -96,8 +96,8 @@ function changeBatch() {
 		<div class="ocean-fish" style:left={`${x}%`} style:top={`${y}%`} aria-hidden="true"><FishSprite {flipped} /></div>
 	</div>
 	<div class="sea-controls">
-		<p id="ocean-instructions">選取海面後，用方向鍵或 WASD 游動，也可以直接打開墨水瓶。</p>
-		<div class="dpad" role="group" aria-label="游動方向">
+		<p id="ocean-instructions">选取海面后，用方向键或 WASD 游动，也可以直接打开墨水瓶。</p>
+		<div class="dpad" role="group" aria-label="游动方向">
 			{#each [["↑", "上", 0, -1], ["←", "左", -1, 0], ["↓", "下", 0, 1], ["→", "右", 1, 0]] as [symbol, label, dx, dy]}
 				<button type="button" aria-label={`向${label}游`} onclick={() => move(Number(dx), Number(dy))}>{symbol}</button>
 			{/each}
@@ -106,8 +106,8 @@ function changeBatch() {
 	{#if selected}
 		<article class="message" aria-live="polite">
 			<div><h2>{selected.title}</h2><p>{selected.description}</p></div>
-			<a href={selected.url}>閱讀文章 ↗</a>
-			<button type="button" class="dismiss" aria-label="關閉墨水瓶" onclick={() => { selected = null; surface.focus(); }}>×</button>
+			<a href={selected.url}>阅读文章 ↗</a>
+			<button type="button" class="dismiss" aria-label="关闭墨水瓶" onclick={() => { selected = null; surface.focus(); }}>×</button>
 		</article>
 	{/if}
 	{#if posts.length > positions.length}

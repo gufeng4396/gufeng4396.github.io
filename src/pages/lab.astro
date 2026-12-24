@@ -5,31 +5,31 @@ import EpubPreview from "@components/lab/EpubPreview.svelte";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getPostUrlBySlug } from "@utils/url-utils";
 ---
-<MainGridLayout title="Mizu Lab" lang="zh_TW">
+<MainGridLayout title="Mizu Lab" lang="zh_CN">
 	<section class="ink-card ink-section lab-intro">
 		<h1 class="ink-heading">Mizu Lab</h1>
-		<nav aria-label="實驗列表">
+		<nav aria-label="实验列表">
 			<a class="ink-button" href="#kmp">KMP 字串匹配</a>
-			<a class="ink-button" href="#tree">二叉樹遍歷</a>
-			<a class="ink-button" href="#epub">EPUB 排版預覽</a>
+			<a class="ink-button" href="#tree">二叉树遍历</a>
+			<a class="ink-button" href="#epub">EPUB 排版预览</a>
 		</nav>
 	</section>
 	<section id="kmp" class="ink-card ink-section lab-section">
 		<h2>KMP 字串匹配</h2>
-		<p class="ink-muted">逐步觀察失配時，模式串如何沿用已匹配的前綴。</p>
+		<p class="ink-muted">逐步观察失配时，模式串如何沿用已匹配的前缀。</p>
 		<KmpDemo client:load />
-		<a class="ink-link" href={getPostUrlBySlug("0c1cb32b27d0") + "#kmp"}>閱讀資料結構筆記 ↗</a>
+		<a class="ink-link" href={getPostUrlBySlug("0c1cb32b27d0") + "#kmp"}>阅读资料结构笔记 ↗</a>
 	</section>
 	<section id="tree" class="ink-card ink-section lab-section">
-		<h2>二叉樹遍歷</h2>
-		<p class="ink-muted">切換樹形與順序，看看下一步會走向哪個節點。</p>
+		<h2>二叉树遍历</h2>
+		<p class="ink-muted">切换树形与顺序，看看下一步会走向哪个节点。</p>
 		<TreeDemo client:visible />
-		<a class="ink-link" href={getPostUrlBySlug("0c1cb32b27d0")}>閱讀資料結構筆記 ↗</a>
+		<a class="ink-link" href={getPostUrlBySlug("0c1cb32b27d0")}>阅读资料结构笔记 ↗</a>
 	</section>
 	<section id="epub" class="ink-card ink-section lab-section">
-		<h2>EPUB 排版預覽</h2>
-		<p class="ink-muted">用自己的文字或電子書，試試不同的字級、行距與紙色。</p>
+		<h2>EPUB 排版预览</h2>
+		<p class="ink-muted">用自己的文字或电子书，试试不同的字级、行距与纸色。</p>
 		<EpubPreview client:visible />
-		<a class="ink-link" href={getPostUrlBySlug("edb35936d12a")}>閱讀 EPUB 教程 ↗</a>
+		<a class="ink-link" href={getPostUrlBySlug("edb35936d12a")}>阅读 EPUB 教程 ↗</a>
 	</section>
 </MainGridLayout>

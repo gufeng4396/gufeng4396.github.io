@@ -14,8 +14,8 @@ const trees: Record<string, Node> = {
 const orders = {
 	pre: "前序 · 根 → 左 → 右",
 	in: "中序 · 左 → 根 → 右",
-	post: "後序 · 左 → 右 → 根",
-	level: "層序 · 由上而下",
+	post: "后序 · 左 → 右 → 根",
+	level: "层序 · 由上而下",
 };
 let preset = "full";
 let order: Order = "pre";
@@ -58,14 +58,14 @@ onMount(() => { ready = true; });
 
 <fieldset class="lab-demo" disabled={!ready}>
 	<div class="lab-fields">
-		<label>樹形<select class="ink-input" bind:value={preset} onchange={() => { step = 0; }}>
-			<option value="full">完整二叉樹</option><option value="uneven">非對稱二叉樹</option>
+		<label>树形<select class="ink-input" bind:value={preset} onchange={() => { step = 0; }}>
+			<option value="full">完整二叉树</option><option value="uneven">非对称二叉树</option>
 		</select></label>
-		<label>遍歷順序<select class="ink-input" bind:value={order} onchange={() => { step = 0; }}>
+		<label>遍历顺序<select class="ink-input" bind:value={order} onchange={() => { step = 0; }}>
 			{#each Object.entries(orders) as [value, label]}<option {value}>{label}</option>{/each}
 		</select></label>
 	</div>
-	<svg viewBox="0 0 320 190" role="img" aria-label={`二叉樹示意圖：${preset === "full" ? "A 的子節點是 B、C；B 的子節點是 D、E；C 的子節點是 F、G" : "A 的子節點是 B、C；D 是 B 的右節點；E 是 C 的右節點；F 是 E 的左節點"}`}>
+	<svg viewBox="0 0 320 190" role="img" aria-label={`二叉树示意图：${preset === "full" ? "A 的子节点是 B、C；B 的子节点是 D、E；C 的子节点是 F、G" : "A 的子节点是 B、C；D 是 B 的右节点；E 是 C 的右节点；F 是 E 的左节点"}`}>
 		{#each points as node (node.label)}
 			{#if node.parent}<line x1={node.parent.x} y1={node.parent.y} x2={node.x} y2={node.y} />{/if}
 		{/each}
@@ -75,7 +75,7 @@ onMount(() => { ready = true; });
 			</g>
 		{/each}
 	</svg>
-	<p class="lab-status" role="status">已訪問：{visited.join(" → ") || "尚未開始"}{step === sequence.length ? "（完成）" : ""}</p>
+	<p class="lab-status" role="status">已访问：{visited.join(" → ") || "尚未开始"}{step === sequence.length ? "（完成）" : ""}</p>
 	<div class="lab-buttons">
 		<button type="button" class="ink-button" onclick={() => { step = 0; }} disabled={!step}>重置</button>
 		<button type="button" class="ink-button" onclick={() => { step--; }} disabled={!step}>上一步</button>

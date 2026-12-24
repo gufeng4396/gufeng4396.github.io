@@ -15,7 +15,7 @@ onMount(() => {
 	tags = params.getAll("tag");
 	categories = params.getAll("category");
 	uncategorized = params.has("uncategorized");
-	filterText = [...categories, ...tags.map((tag) => `#${tag}`), ...(uncategorized ? ["未分類"] : [])].join(" · ");
+	filterText = [...categories, ...tags.map((tag) => `#${tag}`), ...(uncategorized ? ["未分类"] : [])].join(" · ");
 });
 
 $: filtered = posts.filter((post) =>
@@ -26,7 +26,7 @@ $: filtered = posts.filter((post) =>
 $: years = [...new Set(filtered.map((post) => post.date.slice(0, 4)))];
 </script>
 
-{#if filterText}<p class="filter ink-muted">{filterText} · {filtered.length} 篇 <a class="ink-link" href={url("/archive/")}>清除篩選</a></p>{/if}
+{#if filterText}<p class="filter ink-muted">{filterText} · {filtered.length} 篇 <a class="ink-link" href={url("/archive/")}>清除筛选</a></p>{/if}
 {#each years as year (year)}
 	<h2>{year}</h2>
 	<ul>
@@ -41,7 +41,7 @@ $: years = [...new Set(filtered.map((post) => post.date.slice(0, 4)))];
 		{/each}
 	</ul>
 {:else}
-	<p class="ink-muted">沒有符合篩選的文章。</p>
+	<p class="ink-muted">没有符合筛选的文章。</p>
 {/each}
 
 <style>

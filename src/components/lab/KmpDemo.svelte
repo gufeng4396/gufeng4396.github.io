@@ -69,14 +69,14 @@ async function showComparison(current: Step) {
 }
 
 function describe(current: Step | undefined) {
-	if (!current) return "請輸入模式串。";
+	if (!current) return "请输入模式串。";
 	const { kind, sourceIndex, patternIndex, previous, found } = current;
 	const notes = {
-		compare: `比較主串 [${sourceIndex}] 與模式串 [${patternIndex}]。`,
+		compare: `比较主串 [${sourceIndex}] 与模式串 [${patternIndex}]。`,
 		fallback: `失配。主串仍在 [${sourceIndex}]，模式串由 [${previous}] 回退到 [${patternIndex}]。`,
-		miss: "失配且沒有可沿用的前綴。主串前進一格。",
-		match: `找到完整匹配，起點為 [${found.at(-1)}]。`,
-		done: found.length ? `搜尋完成。所有匹配起點：${found.join("、")}。` : "搜尋完成，沒有匹配。",
+		miss: "失配且没有可沿用的前缀。主串前进一格。",
+		match: `找到完整匹配，起点为 [${found.at(-1)}]。`,
+		done: found.length ? `搜寻完成。所有匹配起点：${found.join("、")}。` : "搜寻完成，没有匹配。",
 	};
 	return notes[kind];
 }
@@ -90,8 +90,8 @@ onMount(() => { ready = true; });
 		<label>主串<input class="ink-input" bind:value={text} maxlength="80" oninput={() => { index = 0; }} /></label>
 		<label>模式串<input class="ink-input" bind:value={pattern} maxlength="32" oninput={() => { index = 0; }} /></label>
 	</div>
-	<div class="prefix"><strong>最長相同前後綴長度</strong> <code>{result.prefix.join(" · ") || "—"}</code></div>
-	<div class="track" bind:this={track} tabindex="0" role="region" aria-label="字元比對表">
+	<div class="prefix"><strong>最长相同前后缀长度</strong> <code>{result.prefix.join(" · ") || "—"}</code></div>
+	<div class="track" bind:this={track} tabindex="0" role="region" aria-label="字元比对表">
 		<div class="row" role="group" aria-label="主串排列">
 			{#each source as character, i}
 				<span class:current={i === step?.sourceIndex} class:matched={step?.found.some((at) => i >= at && i < at + query.length)}>{character}</span>

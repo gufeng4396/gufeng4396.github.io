@@ -7,9 +7,9 @@ export let posts: { title: string; url: string }[] = [];
 export let secretUrl: string;
 
 const treasures = [
-	{ id: "rain", title: "薄雨", text: "天把最後一滴雨／借給還沒乾的那一頁。" },
-	{ id: "tide", title: "潮汐", text: "池底沒有月亮，只有一枚／被水磨亮的逗號。" },
-	{ id: "midnight", title: "夜半來信", text: "墨水瓶裡住著一扇窗。", url: secretUrl },
+	{ id: "rain", title: "薄雨", text: "天把最后一滴雨／借给还没干的那一页。" },
+	{ id: "tide", title: "潮汐", text: "池底没有月亮，只有一枚／被水磨亮的逗号。" },
+	{ id: "midnight", title: "夜半来信", text: "墨水瓶里住著一扇窗。", url: secretUrl },
 ];
 
 let open = true;
@@ -32,7 +32,7 @@ function cast() {
 	result = null;
 	fishing = true;
 	timer = window.setTimeout(() => {
-		const choices = [...posts.map((post) => ({ ...post, text: "從舊日記裡浮起的一頁。", id: null })), ...treasures];
+		const choices = [...posts.map((post) => ({ ...post, text: "从旧日记里浮起的一页。", id: null })), ...treasures];
 		const caught = choices[Math.floor(Math.random() * choices.length)];
 		result = caught;
 		if (caught.id && !collected.includes(caught.id)) {
@@ -62,23 +62,23 @@ onMount(() => {
 		open = !open;
 		saveInkSetting("pond-open", open ? "on" : "off");
 		if (!open) cancel();
-	}}>咸魚池塘 <span aria-hidden="true">⌄</span></summary>
+	}}>咸鱼池塘 <span aria-hidden="true">⌄</span></summary>
 	<div class="water" class:fishing class:effects>
 		<div class="reeds" aria-hidden="true"></div>
 		<div class="ring" aria-hidden="true"></div>
 		<div class="hook" aria-hidden="true"></div>
 		<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i></div>
-		<button class="fish" type="button" aria-label={fishing ? "收起魚鉤" : "點咸魚開始垂釣"} onclick={cast}>
+		<button class="fish" type="button" aria-label={fishing ? "收起鱼钩" : "点咸鱼开始垂钓"} onclick={cast}>
 			<FishSprite />
 		</button>
 	</div>
 	<div class="pond-controls">
-		<button type="button" class="ink-button" onclick={cast}>{fishing ? "收起魚鉤" : "垂釣"}</button>
-		<label><input type="checkbox" bind:checked={effects} onchange={() => saveInkSetting("pond-effects", effects ? "on" : "off")} /> 水波動畫</label>
+		<button type="button" class="ink-button" onclick={cast}>{fishing ? "收起鱼钩" : "垂钓"}</button>
+		<label><input type="checkbox" bind:checked={effects} onchange={() => saveInkSetting("pond-effects", effects ? "on" : "off")} /> 水波动画</label>
 	</div>
 	<div class="catch" aria-live="polite">
 		{#if fishing}
-			<p>等一等，水面動了。</p>
+			<p>等一等，水面动了。</p>
 		{:else if result}
 			{#if result.url}<a class="ink-link" href={result.url}>{result.title} ↗</a>{:else}<strong>{result.title}</strong>{/if}
 			{#if result.text}<p>{result.text}</p>{/if}
@@ -96,7 +96,7 @@ onMount(() => {
 				{/each}
 			</ul>
 		{:else}
-			<p>釣到的詩句和彩蛋會留在這裡。</p>
+			<p>钓到的诗句和彩蛋会留在这里。</p>
 		{/if}
 	</details>
 </details>

@@ -21,7 +21,7 @@ let drag: { id: number; startX: number; startY: number; x: number; y: number } |
 function layout(list: ExplorablePost[]): Cluster[] {
 	const byCategory = new Map<string, ExplorablePost[]>();
 	for (const post of list) {
-		const name = post.category || "未分類";
+		const name = post.category || "未分类";
 		byCategory.set(name, [...(byCategory.get(name) || []), post]);
 	}
 	const columns = Math.ceil(Math.sqrt(byCategory.size));
@@ -93,22 +93,22 @@ function keyboard(event: KeyboardEvent) {
 
 <div class="atlas">
 	<div class="atlas-controls">
-		<label for="star-category">分類</label>
+		<label for="star-category">分类</label>
 		<select id="star-category" class="ink-input" bind:value={category} onchange={() => { active = null; reset(); }}>
 			<option value="">所有星座</option>
 			{#each clusters as cluster (cluster.name)}
 				<option value={cluster.name}>{cluster.name}</option>
 			{/each}
 		</select>
-		<div class="zoom" role="group" aria-label="星圖縮放">
-			<button class="ink-button" type="button" aria-label="縮小星圖" onclick={() => zoom(-.3)} disabled={scale <= .8}>−</button>
-			<output aria-label="縮放比例">{Math.round(scale * 100)}%</output>
-			<button class="ink-button" type="button" aria-label="放大星圖" onclick={() => zoom(.3)} disabled={scale >= 2.6}>+</button>
+		<div class="zoom" role="group" aria-label="星图缩放">
+			<button class="ink-button" type="button" aria-label="缩小星图" onclick={() => zoom(-.3)} disabled={scale <= .8}>−</button>
+			<output aria-label="缩放比例">{Math.round(scale * 100)}%</output>
+			<button class="ink-button" type="button" aria-label="放大星图" onclick={() => zoom(.3)} disabled={scale >= 2.6}>+</button>
 			<button class="ink-button" type="button" onclick={reset}>重置</button>
 		</div>
 	</div>
-	<p id="star-help" class="ink-muted">拖曳或用方向鍵移動星圖。選取星體可閱讀文章提要。</p>
-	<div class="sky" class:dragging={!!drag} role="application" tabindex="0" aria-label="文章星圖" aria-describedby="star-help"
+	<p id="star-help" class="ink-muted">拖曳或用方向键移动星图。选取星体可阅读文章提要。</p>
+	<div class="sky" class:dragging={!!drag} role="application" tabindex="0" aria-label="文章星图" aria-describedby="star-help"
 		onpointerdown={startDrag} onpointermove={moveDrag} onpointerup={endDrag} onpointercancel={endDrag} onlostpointercapture={endDrag} onkeydown={keyboard}>
 		<div class="sky-world" style:transform={`translate(${offset.x}px, ${offset.y}px) scale(${scale})`}>
 			<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -139,8 +139,8 @@ function keyboard(event: KeyboardEvent) {
 				<p class="ink-kicker"><time datetime={active.date}>{active.date}</time>{active.category ? ` · ${active.category}` : ""}</p>
 				<h2>{active.title}</h2><p class="ink-muted">{active.description}</p>
 			</div>
-			<a class="ink-button" href={active.url}>閱讀文章 ↗</a>
-			<button class="ink-button" type="button" onclick={() => { active = null; }}>關閉</button>
+			<a class="ink-button" href={active.url}>阅读文章 ↗</a>
+			<button class="ink-button" type="button" onclick={() => { active = null; }}>关闭</button>
 		</article>
 	{/if}
 </div>

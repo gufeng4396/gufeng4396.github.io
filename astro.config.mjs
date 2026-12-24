@@ -18,9 +18,11 @@ import remarkSectionize from "remark-sectionize";
 import { expressiveCodeConfig } from "./src/config.ts";
 import legacyAliases from "./src/legacy-aliases.json";
 import legacyPaths from "./src/legacy-paths.json";
+import legacyHeadingAliases from "./src/legacy-heading-aliases.json";
 import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge.ts";
 import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.mjs";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
+import { rehypeLegacyHeadingAliases } from "./src/plugins/rehype-legacy-heading-aliases.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
@@ -122,6 +124,7 @@ export default defineConfig({
 			strict: (code) => code === "unicodeTextInMathMode" ? "ignore" : "warn",
 		}],
 			rehypeSlug,
+			[rehypeLegacyHeadingAliases, legacyHeadingAliases],
 			[
 				rehypeComponents,
 				{
