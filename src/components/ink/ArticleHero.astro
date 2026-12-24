@@ -1,0 +1,89 @@
+---
+import PostMetadata from "@components/PostMeta.astro";
+import { url } from "@utils/url-utils";
+
+interface Props {
+	title: string;
+	cover?: string;
+	published: Date;
+	updated?: Date;
+	tags: string[];
+	category: string | null;
+	words: number;
+	minutes: number;
+}
+
+const { title, cover, published, updated, tags, category, words, minutes } = Astro.props;
+---
+<header class:list={["article-hero", { "article-hero-illustrated": cover }]}>
+	{cover && <img class="article-hero-art" src={url(cover)} alt="" fetchpriority="high" />}
+	<div class="article-hero-wrap">
+		<h1 id="article-title" data-pagefind-body data-pagefind-weight="10" data-pagefind-meta="title">{title}</h1>
+		<PostMetadata class="article-hero-meta" {published} {updated} {tags} {category} />
+		<p class="article-hero-stats" data-pagefind-ignore>{words} 字<span aria-hidden="true"> · </span>约 {minutes} 分钟</p>
+	</div>
+</header>
+
+<style>
+	.article-hero {
+		position: relative;
+		display: grid;
+		align-items: end;
+		isolation: isolate;
+		min-height: clamp(15.5rem, 32svh, 23rem);
+		background:
+			radial-gradient(ellipse at 90% -15%, oklch(.35 .065 var(--hue)), transparent 65%),
+			linear-gradient(110deg, #101f31, #142b3b);
+		color: #f5fafc;
+		border-bottom: 1px solid #6d8e9d60;
+	}
+	.article-hero-art {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 52%;
+		z-index: -2;
+		pointer-events: none;
+	}
+	.article-hero-illustrated::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: linear-gradient(95deg, #081421eb, #0a1927ac 58%, #0a192735),
+			linear-gradient(0deg, #0b1621bd, transparent 79%);
+	}
+	.article-hero-wrap {
+		width: var(--page-span);
+		margin-inline: auto;
+		padding-block: clamp(2.2rem, 5vw, 4.2rem) clamp(1.4rem, 3vw, 2.6rem);
+	}
+	h1 {
+		max-width: 66rem;
+		font-size: clamp(2.35rem, 5vw, 5rem);
+		font-weight: 720;
+		line-height: 1.12;
+		letter-spacing: -.035em;
+		overflow-wrap: anywhere;
+		text-shadow: 0 .08em .45em #030b14ba;
+		margin: 0 0 .95rem;
+	}
+	.article-hero :global(.article-hero-meta) { gap: .45rem 1rem; }
+	.article-hero :global(.article-hero-meta .text-50) { color: #e6f0f5; }
+	.article-hero :global(.article-hero-meta a:hover) { color: #b8f3ea; }
+	.article-hero :global(.article-hero-meta .meta-icon) {
+		width: 1.55rem;
+		height: 1.55rem;
+		background: #0f2536aa;
+		color: #b7dce4;
+	}
+	.article-hero :global(.article-hero-meta .meta-icon svg) { font-size: .92rem; }
+	.article-hero :global(.article-hero-meta a) { padding-inline: .15rem; margin-inline: 0; }
+	.article-hero-stats { font-size: .82rem; margin-top: .75rem; color: #c5d9e5; }
+	@media (max-width: 44rem) {
+		.article-hero { min-height: 13.5rem; }
+		.article-hero-wrap { padding-block: 1.7rem 1.3rem; }
+	}
+</style>

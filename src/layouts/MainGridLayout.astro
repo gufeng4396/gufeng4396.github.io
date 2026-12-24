@@ -5,7 +5,7 @@ import Footer from "@components/Footer.astro";
 import SideBar from "@components/widget/SideBar.astro";
 import TOC from "@components/widget/TOC.astro";
 import { siteConfig } from "@/config";
-import { pathsEqual, url } from "@utils/url-utils";
+import { url } from "@utils/url-utils";
 import type { MarkdownHeading } from "astro";
 import Layout from "./Layout.astro";
 
@@ -16,18 +16,19 @@ interface Props {
 	setOGTypeArticle?: boolean;
 	headings?: MarkdownHeading[];
 	immersive?: boolean;
+	feed?: boolean;
 }
 
-const { title, description, lang, setOGTypeArticle, headings = [], immersive = false } = Astro.props;
-const home = pathsEqual(Astro.url.pathname, url("/"));
+const { title, description, lang, setOGTypeArticle, headings = [], immersive = false, feed = false } = Astro.props;
 const showOutline = siteConfig.toc.enable && headings.length > 0;
 ---
 <Layout {title} {description} {lang} {setOGTypeArticle}>
 	<slot slot="head" name="head" />
 	<div id="mizu-page" class="transition-swup-fade" data-page-lang={lang?.replace("_", "-") || siteConfig.lang.replace("_", "-")}>
-		{siteConfig.banner.enable && !immersive && <CityBanner image={url(siteConfig.banner.src)} {home} archiveUrl={url("/archive/")} client:load />}
+		{Astro.slots.has("banner") ? <slot name="banner" /> : siteConfig.banner.enable && !immersive &&
+			<CityBanner image={url(siteConfig.banner.src)} full={feed} title={siteConfig.title} subtitle={siteConfig.subtitle} client:load />}
 		<div class:list={["mizu-grid", { "mizu-immersive": immersive, "mizu-with-outline": showOutline }]}>
-			<main id="swup-container" tabindex="-1">
+			<main id="swup-container" tabindex="-1" aria-labelledby={setOGTypeArticle ? "article-title" : undefined}>
 				<slot />
 			</main>
 			{!immersive && <aside class="mizu-sidebar" aria-label="博客侧栏">

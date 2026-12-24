@@ -3,8 +3,9 @@ import { onMount } from "svelte";
 import { readInkSetting, saveInkSetting } from "@utils/ink-settings";
 
 export let image: string;
-export let home: boolean;
-export let archiveUrl: string;
+export let full: boolean;
+export let title: string;
+export let subtitle: string;
 
 const phases = {
 	dawn: "清晨",
@@ -14,6 +15,14 @@ const phases = {
 };
 type Phase = keyof typeof phases;
 type Setting = "auto" | Phase;
+
+const stars = Array.from({ length: 38 }, (_, index) => ({
+	x: 2 + (index * 37.7) % 96,
+	y: 3 + (index * 19.3) % 36,
+	size: index % 9 === 0 ? 3 : index % 3 === 0 ? 2 : 1.5,
+	period: 3.2 + (index * 1.23) % 3.7,
+	delay: -(index * .83) % 6,
+}));
 
 let phase: Phase = "dusk";
 let setting: Setting = "auto";
@@ -49,21 +58,32 @@ onMount(() => {
 });
 </script>
 
-<div class="city-banner" class:home data-city-phase={phase}>
+<div class="city-banner" class:full data-city-phase={phase}>
 	<div class="city-backdrop" style:--city-image={`url("${image}")`} aria-hidden="true"></div>
 	<div class="city-inner">
-		{#if home}
-			<div class="city-copy">
-				<p class="city-kicker"><span></span> 一个人的墨水笔记</p>
-				<h1>Mizu's <em>ink</em></h1>
-				<p>在城市熄灯之前，记下还亮著的事。</p>
-				<a href={archiveUrl}>翻阅归档 <span aria-hidden="true">↗</span></a>
-			</div>
-		{/if}
 		<figure class="city-scene">
-			<img src={image} alt="暮色中，一位人物坐在阳台上眺望城市" width="4000" height="3000" fetchpriority={home ? "high" : "auto"} />
-			<div class="city-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+			<img src={image} alt="一位人物坐在阳台上眺望城市" width="4000" height="3000" fetchpriority={full ? "high" : "auto"} />
+			{#if !full}
+				<div class="city-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+			{/if}
 		</figure>
+		{#if full}
+			<div class="city-sky" aria-hidden="true">
+				{#each stars as star}
+					<span style:left={`${star.x}%`} style:top={`${star.y}%`} style:--star-size={`${star.size}px`}
+						style:--star-period={`${star.period}s`} style:--star-delay={`${star.delay}s`}></span>
+				{/each}
+			</div>
+			<div class="city-copy">
+				<h1>{title}</h1>
+				<p>{subtitle}</p>
+			</div>
+			<a class="city-down" href="#swup-container" data-no-swup aria-label="进入文章列表">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+					<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+				</svg>
+			</a>
+		{/if}
 		<details bind:this={panel} class="city-settings" onkeydown={(event) => {
 			if (event.key === "Escape") {
 				panel.open = false;
@@ -129,7 +149,7 @@ onMount(() => {
 		filter: var(--city-filter);
 		transition: filter 1.35s ease;
 	}
-	.city-banner:not(.home) .city-scene {
+	.city-banner:not(.full) .city-scene {
 		width: min(100%, clamp(16rem, 30vw, 25rem));
 		justify-self: center;
 	}
@@ -146,20 +166,75 @@ onMount(() => {
 		position: relative;
 		padding-block: clamp(.8rem, 1.55vw, 1.6rem);
 	}
-	.city-banner.home .city-inner {
-		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-		gap: clamp(1.15rem, 3vw, 4.5rem);
-		padding-block: clamp(1.3rem, 2.75vw, 3rem);
+	.city-banner.full .city-inner {
+		width: 100%;
+		min-height: calc(100svh - 4.25rem);
+		place-items: center;
+		padding: 4rem var(--page-gutter);
 	}
-	.home .city-scene { justify-self: start; width: min(100%, 47rem); }
-	.city-copy { min-width: 0; padding-block: 1rem; }
-	.city-kicker { display: flex; align-items: center; gap: .6rem; color: #c8e3e6; font-size: .76rem; letter-spacing: .2em; }
-	.city-kicker span, summary > span:first-child { width: .42rem; height: .42rem; border-radius: 50%; background: #9de2d9; box-shadow: 0 0 .8rem #8cf7dc90; }
-	h1 { font: 400 clamp(3.35rem, 7.8vw, 8rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.065em; margin: .65rem 0 1rem; text-shadow: 0 .08em .8em #0c182677; }
-	h1 em { color: #c1e6de; }
-	.city-copy > p:nth-of-type(2) { color: #deeaeb; font-size: clamp(.88rem, 1.35vw, 1.06rem); letter-spacing: .09em; }
-	.city-copy a { display: inline-flex; gap: .9rem; align-items: center; border: 1px solid #a9d3d66b; border-radius: .4rem; margin-top: 1.5rem; padding: .6rem .82rem; font-size: .85rem; color: #ecfbfb; background: #12283982; }
-	.city-copy a:hover { background: #20414b; }
+	.full .city-scene {
+		position: absolute;
+		z-index: 0;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+	.full .city-scene img { object-fit: cover; object-position: 55% 57%; }
+	.full .city-inner::before {
+		content: "";
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+		background: radial-gradient(ellipse at center, #06121f46 2%, transparent 57%), linear-gradient(#08131e42, transparent 35%, #07132156);
+		pointer-events: none;
+	}
+	.city-copy { position: relative; z-index: 3; min-width: 0; text-align: center; text-shadow: 0 .12em .55em #060d18, 0 0 2rem #060d18a0; }
+	h1 {
+		margin: 0 0 .65rem;
+		font: 400 clamp(3.2rem, 7vw, 7.3rem)/1.1 Georgia, "Times New Roman", serif;
+		letter-spacing: -.052em;
+	}
+	.city-copy p { color: #e0eeee; font-size: clamp(.88rem, 1.5vw, 1.15rem); letter-spacing: .18em; }
+	.city-down {
+		position: absolute;
+		z-index: 4;
+		bottom: clamp(1.15rem, 4vw, 2.6rem);
+		left: 50%;
+		transform: translateX(-50%);
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid #a9d3d680;
+		border-radius: 50%;
+		color: #f1fafb;
+		background: #10212ca6;
+	}
+	.city-down:hover { background: #20414b; }
+	.city-down:focus-visible, summary:focus-visible { outline: 2px solid #b5eee4; outline-offset: 3px; }
+	summary > span:first-child { width: .42rem; height: .42rem; border-radius: 50%; background: #9de2d9; box-shadow: 0 0 .8rem #8cf7dc90; }
+	.city-sky { position: absolute; z-index: 2; inset: 0; pointer-events: none; visibility: hidden; opacity: 0; }
+	[data-city-phase="night"] .city-sky { visibility: visible; opacity: 1; }
+	.city-sky span {
+		position: absolute;
+		width: var(--star-size);
+		height: var(--star-size);
+		border-radius: 50%;
+		background: #e5f7ff;
+		box-shadow: 0 0 .48rem .055rem #a2d8fc99;
+		opacity: .56;
+	}
+	[data-city-phase="night"] .city-sky span { animation: star-twinkle var(--star-period) ease-in-out var(--star-delay) infinite; }
+	@keyframes star-twinkle { 0%, 100% { opacity: .2; } 38% { opacity: .96; } 62% { opacity: .48; } }
+	@media (prefers-reduced-motion: reduce) {
+		[data-city-phase="night"] .city-sky span { animation: none; }
+	}
+	:global([data-ink-motion="off"]) [data-city-phase="night"] .city-sky span { animation: none; }
+	.full .city-settings { right: var(--page-gutter); }
 	.city-settings { position: absolute; right: 0; bottom: 1rem; z-index: 5; color: #f1fafb; }
 	summary { cursor: pointer; display: flex; align-items: center; gap: .5rem; min-height: 2.5rem; padding: 0 .75rem; border: 1px solid #a9d3d677; border-radius: .4rem; background: #10212ce8; font-size: .78rem; }
 	summary::-webkit-details-marker { display: none; }
@@ -180,14 +255,17 @@ onMount(() => {
 	:global(.other-side) .city-backdrop::before { filter: grayscale(1) blur(1.9rem); }
 	:global(.other-side) .city-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(#eee4 1px, transparent 1px); background-size: 5px 5px; }
 	:global(.other-side) h1 { font-family: inherit; letter-spacing: -.08em; }
-	:global(.other-side) :is(h1 em, .city-kicker) { color: #e2e2e2; }
 	:global(.other-side) .city-lights { opacity: 0; }
+	@media (min-aspect-ratio: 2/1) {
+		.full .city-scene {
+			inset-inline: 50% auto;
+			width: min(100%, 185svh);
+			transform: translateX(-50%);
+			mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent);
+		}
+	}
 	@media (max-width: 48rem) {
-		.city-banner.home .city-inner { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
-		.city-copy { padding-block: .5rem 0; }
-		.city-copy a { margin-top: 1rem; }
-		.city-banner.home .city-scene { width: min(100%, 31rem); justify-self: center; }
+		.city-banner:not(.full) .city-inner { padding-block: .6rem; }
 		.city-settings { bottom: 1.2rem; right: .35rem; }
-		.city-banner:not(.home) .city-inner { padding-block: .6rem; }
 	}
 </style>

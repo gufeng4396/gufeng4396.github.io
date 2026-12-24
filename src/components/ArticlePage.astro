@@ -1,19 +1,18 @@
 ---
 import path from "node:path";
 import type { CollectionEntry } from "astro:content";
+import ArticleHero from "@components/ink/ArticleHero.astro";
 import ArticleExperiments from "@components/lab/ArticleExperiments.astro";
 import TOC from "@components/widget/TOC.astro";
 import License from "@components/misc/License.astro";
 import Markdown from "@components/misc/Markdown.astro";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getDir, getPostUrlBySlug } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 import { licenseConfig } from "src/config";
 import ImageWrapper from "@components/misc/ImageWrapper.astro";
-import PostMetadata from "@components/PostMeta.astro";
 import { profileConfig, siteConfig } from "@/config";
+import legacyPostCovers from "@/legacy-post-covers.json";
 import { getPaperAge, paperLabels } from "@utils/paper-age";
 import { formatDateToYYYYMMDD } from "@utils/date-utils";
 
@@ -27,6 +26,7 @@ const firstLevel = Math.min(...allHeadings.map(({ depth }) => depth));
 const headings = allHeadings.filter(({ depth }) => depth < firstLevel + siteConfig.toc.depth);
 const paperDate = new Date(Math.max(entry.data.published.getTime(), entry.data.updated?.getTime() ?? 0));
 const paperAge = getPaperAge(paperDate);
+const legacyCover = (legacyPostCovers as Record<string, string>)[entry.slug];
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -48,56 +48,22 @@ const jsonLd = {
 ---
 <MainGridLayout title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+    <ArticleHero slot="banner"
+        title={entry.data.title}
+        cover={legacyCover}
+        published={entry.data.published}
+        updated={entry.data.updated}
+        tags={entry.data.tags}
+        category={entry.data.category}
+        words={remarkPluginFrontmatter.words}
+        minutes={remarkPluginFrontmatter.minutes}
+    />
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
         <div id="post-container" class="ink-card px-6 md:px-9 pt-6 pb-4 relative w-full" data-paper-age={paperAge} data-paper-date={paperDate.toISOString()}>
             <div class="article-reading">
                 <div class="flex items-center mb-4" data-pagefind-ignore>
                     <span class="paper-stamp"><span data-paper-label>{paperLabels[paperAge]}</span> · <time datetime={paperDate.toISOString()}>{paperDate.getUTCFullYear()}</time></span>
                 </div>
-                <!-- word count and reading time -->
-                <div class="flex flex-row text-black/30 dark:text-white/30 gap-5 mb-3 transition onload-animation">
-                    <div class="flex flex-row items-center">
-                        <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2">
-                            <Icon name="material-symbols:notes-rounded"></Icon>
-                        </div>
-                        <div class="text-sm">{remarkPluginFrontmatter.words} {" " + i18n(I18nKey.wordsCount)}</div>
-                    </div>
-                    <div class="flex flex-row items-center">
-                        <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2">
-                            <Icon name="material-symbols:schedule-outline-rounded"></Icon>
-                        </div>
-                        <div class="text-sm">
-                            {remarkPluginFrontmatter.minutes} {" " + i18n(remarkPluginFrontmatter.minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}
-                        </div>
-                    </div>
-                </div>
-
-                <!-- title -->
-                <div class="relative onload-animation">
-                    <h1
-                        id="article-title" data-pagefind-body data-pagefind-weight="10" data-pagefind-meta="title"
-                        class="transition w-full block font-bold mb-3
-                        text-3xl md:text-[2.25rem]/[2.75rem]
-                        text-black/90 dark:text-white/90
-                        md:before:w-1 before:h-5 before:rounded-md before:bg-[var(--primary)]
-                        before:absolute before:top-[0.75rem] before:left-[-1.125rem]
-                    ">
-                        {entry.data.title}
-                    </h1>
-                </div>
-
-                <!-- metadata -->
-                <div class="onload-animation">
-                    <PostMetadata
-                            class="mb-5"
-                            published={entry.data.published}
-                            updated={entry.data.updated}
-                            tags={entry.data.tags}
-                            category={entry.data.category}
-                    ></PostMetadata>
-                    {!entry.data.image && <div class="border-[var(--line-divider)] border-dashed border-b-[1px] mb-5"></div>}
-                </div>
-
                 {siteConfig.toc.enable && headings.length > 0 && <details class="article-outline-inline" data-pagefind-ignore>
                     <summary>文章目录 <span>{headings.length} 节</span></summary>
                     <nav aria-label="文章目录"><TOC {headings} /></nav>
@@ -108,7 +74,6 @@ const jsonLd = {
                 {entry.data.image &&
                     <ImageWrapper id="post-cover" src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>
                 }
-
 
                 <Markdown class="mb-6 markdown-content onload-animation">
                     <Content />
