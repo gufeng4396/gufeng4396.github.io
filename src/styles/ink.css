@@ -54,7 +54,9 @@ body { background-image: var(--page-grain); background-size: var(--page-grain-si
 .mizu-grid .mizu-sidebar { grid-column: 1; grid-row: 1; min-width: 0; }
 .mizu-grid.mizu-immersive { display: block; max-width: 65rem; }
 .mizu-feed { margin-block-start: clamp(.65rem, 1.5vw, 1.4rem); }
-:root:not(.is-changing) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) {
+	:root:not(.is-changing) { scroll-behavior: smooth; }
+}
 .mizu-feed #swup-container { scroll-margin-block-start: .35rem; }
 .mizu-sidebar .card-base { border: 1px solid var(--ink-line); }
 .mizu-portrait { display: block; width: 6.5rem; height: 6.5rem; margin: .5rem auto .8rem; border: 3px solid var(--ink-wash); border-radius: 50%; overflow: hidden; touch-action: manipulation; }
