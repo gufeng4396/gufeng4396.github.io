@@ -12,14 +12,14 @@ const tags = await getTagList();
 
 const COLLAPSED_HEIGHT = "7.5rem";
 
-const isCollapsed = tags.length >= 20;
-
 interface Props {
 	class?: string;
 	style?: string;
+	expanded?: boolean;
 }
 const className = Astro.props.class;
-const style = Astro.props.style;
+const { style, expanded = false } = Astro.props;
+const isCollapsed = !expanded && tags.length >= 20;
 ---
 <WidgetLayout name={i18n(I18nKey.tags)} id="tags" isCollapsed={isCollapsed} collapsedHeight={COLLAPSED_HEIGHT} class={className} style={style}>
     <div class="flex gap-2 flex-wrap">

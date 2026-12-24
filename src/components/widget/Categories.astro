@@ -10,14 +10,14 @@ const categories = await getCategoryList();
 const COLLAPSED_HEIGHT = "7.5rem";
 const COLLAPSE_THRESHOLD = 5;
 
-const isCollapsed = categories.length >= COLLAPSE_THRESHOLD;
-
 interface Props {
 	class?: string;
 	style?: string;
+	expanded?: boolean;
 }
 const className = Astro.props.class;
-const style = Astro.props.style;
+const { style, expanded = false } = Astro.props;
+const isCollapsed = !expanded && categories.length >= COLLAPSE_THRESHOLD;
 ---
 
 <WidgetLayout name={i18n(I18nKey.categories)} id="categories" isCollapsed={isCollapsed} collapsedHeight={COLLAPSED_HEIGHT}

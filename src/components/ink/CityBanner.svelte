@@ -113,6 +113,7 @@ onMount(() => {
 		background: #142632;
 		border-bottom: 1px solid #526d7b40;
 	}
+	.city-banner.full { border-bottom: 0; }
 	.city-backdrop {
 		position: absolute;
 		z-index: -1;
@@ -190,9 +191,20 @@ onMount(() => {
 		z-index: 1;
 		inset: 0;
 		background:
-			linear-gradient(to top, var(--page-bg), transparent clamp(2.75rem, 9svh, 6rem)),
 			radial-gradient(ellipse at center, #06121f46 2%, transparent 57%),
 			linear-gradient(#08131e42, transparent 35%, #07132156);
+		pointer-events: none;
+	}
+	.full .city-inner::after {
+		content: "";
+		position: absolute;
+		z-index: 2;
+		inset: auto 0 0;
+		height: clamp(6rem, 21svh, 16rem);
+		background-color: var(--page-bg);
+		background-image: var(--page-grain);
+		background-size: var(--page-grain-size);
+		mask-image: linear-gradient(to bottom, transparent, #0004 32%, #000b 62%, #000 96%);
 		pointer-events: none;
 	}
 	.city-copy { position: relative; z-index: 3; min-width: 0; text-align: center; text-shadow: 0 .12em .55em #060d18, 0 0 2rem #060d18a0; }
@@ -205,7 +217,7 @@ onMount(() => {
 	.city-down {
 		position: absolute;
 		z-index: 4;
-		bottom: clamp(2.15rem, 5.7svh, 3.5rem);
+		bottom: clamp(2.75rem, 7svh, 4.5rem);
 		left: 50%;
 		transform: translateX(-50%);
 		display: grid;
@@ -238,12 +250,13 @@ onMount(() => {
 		[data-city-phase="night"] .city-sky span { animation: none; }
 	}
 	:global([data-ink-motion="off"]) [data-city-phase="night"] .city-sky span { animation: none; }
-	.full .city-settings { right: var(--page-gutter); bottom: 2rem; }
+	.full .city-settings { left: var(--page-gutter); right: auto; bottom: var(--floating-bottom); }
 	.city-settings { position: absolute; right: 0; bottom: 1rem; z-index: 5; color: #f1fafb; }
 	summary { cursor: pointer; display: flex; align-items: center; gap: .5rem; min-height: 2.5rem; padding: 0 .75rem; border: 1px solid #a9d3d677; border-radius: .4rem; background: #10212ce8; font-size: .78rem; }
 	summary::-webkit-details-marker { display: none; }
 	.city-clock { margin-left: .15rem; font-size: 1rem; }
 	.clock-panel { position: absolute; right: 0; bottom: calc(100% + .35rem); width: 13rem; background: #10212c; padding: .75rem; border: 1px solid #a9d3d677; border-radius: .4rem; display: grid; gap: .45rem; font-size: .85rem; }
+	.full .clock-panel { left: 0; right: auto; }
 	select { border: 1px solid #a9d3d677; border-radius: .3rem; padding: .35rem; color: inherit; background: #1d3848; }
 	.motion-label { display: flex; align-items: center; gap: .4rem; }
 	.city-lights { opacity: 0; transition: opacity 1s; overflow: hidden; }
