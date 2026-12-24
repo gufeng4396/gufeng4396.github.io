@@ -16,13 +16,13 @@ interface Chapter {
 
 function parseXml(xml: string) {
 	const doc = new DOMParser().parseFromString(xml, "application/xml");
-	if (doc.getElementsByTagName("parsererror").length) throw new Error("檔案包含無法讀取的 XHTML 或 XML。");
+	if (doc.getElementsByTagName("parsererror").length) throw new Error("档案包含无法读取的 XHTML 或 XML。");
 	return doc;
 }
 
 function resolvePath(base: string, href: string) {
 	const path = new URL(href, `${bookOrigin}/${base}`);
-	if (path.origin !== bookOrigin) throw new Error("章節不在這本 EPUB 檔案內。");
+	if (path.origin !== bookOrigin) throw new Error("章节不在这本 EPUB 档案内。");
 	return decodeURIComponent(path.pathname.slice(1));
 }
 
@@ -48,7 +48,7 @@ function chapterMarkup(body: Element) {
 }
 
 export async function readEpub(file: File) {
-	if (file.size > maxBookBytes) throw new Error("請選擇 12 MB 之內的 EPUB。");
+	if (file.size > maxBookBytes) throw new Error("请选择 12 MB 之内的 EPUB。");
 	const { unzipSync, strFromU8 } = await import("fflate");
 	let includedBytes = 0;
 	const files = unzipSync(new Uint8Array(await file.arrayBuffer()), {
@@ -56,17 +56,17 @@ export async function readEpub(file: File) {
 			if (!/\.(xml|opf|xhtml|html|htm)$/i.test(entry.name)) return false;
 			if (entry.originalSize > maxChapterBytes) return false;
 			includedBytes += entry.originalSize;
-			if (includedBytes > maxBookBytes) throw new Error("解壓後的章節文字超過 12 MB。");
+			if (includedBytes > maxBookBytes) throw new Error("解压后的章节文字超过 12 MB。");
 			return true;
 		},
 	});
 	const read = (path: string) => {
-		if (!Object.hasOwn(files, path)) throw new Error("EPUB 缺少所需的章節或書籍索引。");
+		if (!Object.hasOwn(files, path)) throw new Error("EPUB 缺少所需的章节或书籍索引。");
 		return parseXml(strFromU8(files[path]));
 	};
 	const container = read("META-INF/container.xml");
 	const rootfile = container.getElementsByTagNameNS("*", "rootfile")[0]?.getAttribute("full-path");
-	if (!rootfile) throw new Error("找不到 EPUB 的書籍索引。");
+	if (!rootfile) throw new Error("找不到 EPUB 的书籍索引。");
 	const packagePath = resolvePath("", rootfile);
 	const book = read(packagePath);
 	const title = book.getElementsByTagNameNS("*", "title")[0]?.textContent?.trim() || file.name;
@@ -87,16 +87,16 @@ export async function readEpub(file: File) {
 			html: chapterMarkup(body),
 		});
 	}
-	if (!chapters.length) throw new Error("這本 EPUB 沒有可預覽的文字章節。");
+	if (!chapters.length) throw new Error("这本 EPUB 没有可预览的文字章节。");
 	return { title, chapters };
 }
 
 export function renderReadingPage(markup: string, colors: { background: string; ink: string }, fontSize: number, lineSpacing: number, measure: number) {
-	return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+	return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <style>
 html { color: ${colors.ink}; background: ${colors.background}; }
-body { box-sizing: border-box; max-width: ${measure}ch; margin: 0 auto; padding: 1.35em 1em; font: ${fontSize}px/${lineSpacing} Georgia, "Noto Serif CJK TC", serif; overflow-wrap: break-word; }
+body { box-sizing: border-box; max-width: ${measure}ch; margin: 0 auto; padding: 1.35em 1em; font: ${fontSize}px/${lineSpacing} Georgia, "Noto Serif CJK SC", serif; overflow-wrap: break-word; }
 h1, h2, h3 { line-height: 1.3; }
 p { margin: .8em 0; }
 blockquote { border-inline-start: 2px solid currentColor; margin: .9em .4em; padding-inline-start: .75em; }

@@ -6,6 +6,6 @@ import { url } from "@utils/url-utils";
 
 const posts = await getExplorablePosts();
 ---
-<MainGridLayout title="404 海底迷航" lang="zh_TW" immersive>
+<MainGridLayout title="404 海底迷航" lang="zh_CN" immersive>
 	<OceanExplore {posts} homeUrl={url("/")} client:load />
 </MainGridLayout>

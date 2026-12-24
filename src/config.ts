@@ -9,7 +9,7 @@ import type {
 export const siteConfig: SiteConfig = {
 	title: "Mizu's ink",
 	subtitle: "as a mortal",
-	lang: "en", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
+	lang: "zh_CN",
 	themeColor: {
 		hue: 205, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
 		fixed: false, // Hide the theme color picker for visitors
@@ -26,24 +26,24 @@ export const siteConfig: SiteConfig = {
 	},
 	toc: {
 		enable: true, // Display the table of contents on the right side of the post
-		depth: 2, // Maximum heading depth to show in the table, from 1 to 3
+		depth: 6, // Number of heading levels included in the outline
 	},
 	favicon: [{ src: "/img/favicon.png" }],
 };
 
 export const navBarConfig: NavBarConfig = {
 	links: [
-		{ name: "首頁", url: "/" },
-		{ name: "歸檔", url: "/archive/" },
+		{ name: "首页", url: "/" },
+		{ name: "归档", url: "/archive/" },
 		{ name: "Mizu Lab", url: "/lab/" },
-		{ name: "關於", url: "/about/" },
+		{ name: "关于", url: "/about/" },
 	],
 };
 
 export const profileConfig: ProfileConfig = {
 	avatar: "/img/avatar_c.jpg", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
 	name: "Jeason Cheng",
-	bio: "一條鹹魚",
+	bio: "一条咸鱼",
 	links: [
 		{
 			name: "GitHub",

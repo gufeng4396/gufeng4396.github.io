@@ -3,15 +3,15 @@ import { onMount } from "svelte";
 import { readEpub, renderReadingPage } from "./read-epub";
 
 const palettes = {
-	paper: { label: "淺紙", background: "#faf9f5", ink: "#243138" },
-	sepia: { label: "舊紙", background: "#eee1c7", ink: "#34291c" },
-	dark: { label: "夜讀", background: "#192733", ink: "#e3edf1" },
+	paper: { label: "浅纸", background: "#faf9f5", ink: "#243138" },
+	sepia: { label: "旧纸", background: "#eee1c7", ink: "#34291c" },
+	dark: { label: "夜读", background: "#192733", ink: "#e3edf1" },
 };
-const sample = `黃昏的窗
+const sample = `黄昏的窗
 
-風從窗沿走過，把城市翻到下一頁。窗對面亮著一盞燈，像有人在一行字的末尾停了一會兒。
+风从窗沿走过，把城市翻到下一页。窗对面亮著一盏灯，像有人在一行字的末尾停了一会儿。
 
-空白並不是缺少文字。它只是替將要來的那一句，留出一點地方。`;
+空白并不是缺少文字。它只是替将要来的那一句，留出一点地方。`;
 
 let book: Awaited<ReturnType<typeof readEpub>> | null = null;
 let chapter = 0;
@@ -54,7 +54,7 @@ async function chooseBook(event: Event) {
 		chapter = 0;
 	} catch (cause) {
 		if (id !== request) return;
-		error = cause instanceof Error ? cause.message : "無法開啟這本 EPUB。";
+		error = cause instanceof Error ? cause.message : "无法开启这本 EPUB。";
 	} finally {
 		if (id === request) {
 			pending = false;
@@ -77,32 +77,32 @@ onMount(() => { ready = true; });
 
 <fieldset class="lab-demo" disabled={!ready}>
 	<div class="lab-buttons">
-		<button type="button" class="ink-button" onclick={() => picker.click()} disabled={pending}>開啟本機 EPUB</button>
+		<button type="button" class="ink-button" onclick={() => picker.click()} disabled={pending}>开启本机 EPUB</button>
 		<input type="file" hidden accept=".epub,application/epub+zip" bind:this={picker} onchange={chooseBook} />
-		{#if book || pending}<button type="button" class="ink-button" onclick={resetBook}>回到範例</button>{/if}
+		{#if book || pending}<button type="button" class="ink-button" onclick={resetBook}>回到范例</button>{/if}
 	</div>
-	<p class="ink-muted format-note">檔案留在此裝置。預覽支援文字及常用 XHTML 排版。</p>
-	{#if pending}<p class="lab-status" role="status">讀取章節中…</p>{/if}
+	<p class="ink-muted format-note">档案留在此装置。预览支援文字及常用 XHTML 排版。</p>
+	{#if pending}<p class="lab-status" role="status">读取章节中…</p>{/if}
 	{#if error}<p class="lab-status" role="alert">{error}</p>{/if}
 
 	<div class="reader">
 		<div class="reader-options">
 			{#if book}
 				<strong>{book.title}</strong>
-				<label>章節<select class="ink-input" bind:value={chapter}>
+				<label>章节<select class="ink-input" bind:value={chapter}>
 					{#each book.chapters as item, i}<option value={i}>{item.title}</option>{/each}
 				</select></label>
 			{:else}
-				<label>試排文字<textarea class="ink-input" bind:value={text} rows="5" maxlength="6000"></textarea></label>
+				<label>试排文字<textarea class="ink-input" bind:value={text} rows="5" maxlength="6000"></textarea></label>
 			{/if}
-			<label>紙面<select class="ink-input" bind:value={palette}>
+			<label>纸面<select class="ink-input" bind:value={palette}>
 				{#each Object.entries(palettes) as [key, value]}<option value={key}>{value.label}</option>{/each}
 			</select></label>
-			<label>字級 <output>{font} px</output><input type="range" min="14" max="28" bind:value={font} /></label>
+			<label>字级 <output>{font} px</output><input type="range" min="14" max="28" bind:value={font} /></label>
 			<label>行距 <output>{spacing.toFixed(2)}</output><input type="range" min="1.25" max="2.25" step="0.05" bind:value={spacing} /></label>
-			<label>欄寬 <output>{width} ch</output><input type="range" min="18" max="54" bind:value={width} /></label>
+			<label>栏宽 <output>{width} ch</output><input type="range" min="18" max="54" bind:value={width} /></label>
 		</div>
-		<iframe title="EPUB 排版預覽" sandbox="" srcdoc={frame}></iframe>
+		<iframe title="EPUB 排版预览" sandbox="" srcdoc={frame}></iframe>
 	</div>
 </fieldset>
 

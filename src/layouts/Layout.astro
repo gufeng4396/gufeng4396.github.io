@@ -12,7 +12,6 @@ import {
 	DARK_MODE,
 	DEFAULT_THEME,
 	LIGHT_MODE,
-	PAGE_WIDTH,
 } from "../constants/constants";
 import { defaultFavicons } from "../constants/icon";
 import type { Favicon } from "../types/config";
@@ -115,7 +114,6 @@ const siteLang = lang.replace("_", "-");
 			document.documentElement.classList.toggle('other-side', stored('mizu:other-side') === 'on');
 			document.documentElement.dataset.inkMotion = stored('mizu:motion') || 'on';
 		</script>
-		<style define:vars={{'page-width': `${PAGE_WIDTH}rem`}}></style>
 
 
 		<slot name="head"></slot>
@@ -125,7 +123,7 @@ const siteLang = lang.replace("_", "-");
 	</head>
 	<body id="mizu-top" class="min-h-screen">
 		<ConfigCarrier />
-		<a href="#swup-container" data-no-swup class="mizu-skip">跳到內容</a>
+		<a href="#swup-container" data-no-swup class="mizu-skip">跳到内容</a>
 		<header class="mizu-header"><Navbar /></header>
 		<OtherSide journalUrl={url("/other-side/")} client:load />
 		<slot />

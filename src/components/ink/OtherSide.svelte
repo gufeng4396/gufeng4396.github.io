@@ -67,10 +67,10 @@ onMount(() => {
 {#if active}
 	<div class="other-notice" aria-label="里世界">
 		<div>
-			<strong>歡迎到墨水的另一面</strong>
-			<a href={journalUrl}>讀里世界札記</a>
+			<strong>欢迎到墨水的另一面</strong>
+			<a href={journalUrl}>读里世界札记</a>
 		</div>
-		<button bind:this={exit} class="ink-button" type="button" onclick={() => toggle(exit)}>返回現實</button>
+		<button bind:this={exit} class="ink-button" type="button" onclick={() => toggle(exit)}>返回现实</button>
 	</div>
 {/if}
 

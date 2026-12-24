@@ -5,26 +5,26 @@ export function getStaticPaths() {
 	return [
 		{
 			params: { note: "window" },
-			props: { title: "窗外的第十三盞燈", lines: [
-				"我從右往左數過十二扇亮著的窗。第十三盞燈不在遠處，而是在玻璃上，離我的肩膀很近。",
-				"停電的那一晚，城市終於看見了自己的倒影。我把桌燈調暗一格，留一點夜給窗戶。",
+			props: { title: "窗外的第十三盏灯", lines: [
+				"我从右往左数过十二扇亮著的窗。第十三盏灯不在远处，而是在玻璃上，离我的肩膀很近。",
+				"停电的那一晚，城市终于看见了自己的倒影。我把桌灯调暗一格，留一点夜给窗户。",
 			] },
 		},
 		{
 			params: { note: "tide" },
-			props: { title: "紙背的潮汐", lines: [
-				"今天的字又薄了一點。把紙舉向光，可以看見昨天的海從背面浮上來。",
-				"一尾魚穿過還沒寫完的句子。它沒有帶走任何字，只有那個空行，比原本的稍微長一些。",
+			props: { title: "纸背的潮汐", lines: [
+				"今天的字又薄了一点。把纸举向光，可以看见昨天的海从背面浮上来。",
+				"一尾鱼穿过还没写完的句子。它没有带走任何字，只有那个空行，比原本的稍微长一些。",
 			] },
 		},
 	];
 }
 const { title, lines } = Astro.props;
 ---
-<MainGridLayout {title} lang="zh_TW">
+<MainGridLayout {title} lang="zh_CN">
 	<meta slot="head" name="robots" content="noindex" />
 	<article class="ink-card ink-section" data-pagefind-ignore>
-		<a class="ink-link" href={url("/other-side/")}>← 里世界札記</a>
+		<a class="ink-link" href={url("/other-side/")}>← 里世界札记</a>
 		<h1 class="ink-heading">{title}</h1>
 		{lines.map((line) => <p>{line}</p>)}
 	</article>

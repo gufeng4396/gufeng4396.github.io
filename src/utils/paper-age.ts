@@ -9,8 +9,8 @@ export function getPaperAge(date: Date, now = Date.now()) {
 }
 
 export const paperLabels = {
-	fresh: "新紙",
-	warm: "微黃",
-	worn: "舊紙",
-	archive: "檔案",
+	fresh: "新纸",
+	warm: "微黄",
+	worn: "旧纸",
+	archive: "档案",
 };

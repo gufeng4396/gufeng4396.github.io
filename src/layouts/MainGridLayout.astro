@@ -20,26 +20,27 @@ interface Props {
 
 const { title, description, lang, setOGTypeArticle, headings = [], immersive = false } = Astro.props;
 const home = pathsEqual(Astro.url.pathname, url("/"));
+const showOutline = siteConfig.toc.enable && headings.length > 0;
 ---
 <Layout {title} {description} {lang} {setOGTypeArticle}>
 	<slot slot="head" name="head" />
 	<div id="mizu-page" class="transition-swup-fade" data-page-lang={lang?.replace("_", "-") || siteConfig.lang.replace("_", "-")}>
 		{siteConfig.banner.enable && !immersive && <CityBanner image={url(siteConfig.banner.src)} {home} archiveUrl={url("/archive/")} client:load />}
-		<div class:list={["mizu-grid", { "mizu-immersive": immersive }]}>
+		<div class:list={["mizu-grid", { "mizu-immersive": immersive, "mizu-with-outline": showOutline }]}>
 			<main id="swup-container" tabindex="-1">
 				<slot />
 			</main>
-			{!immersive && <aside class="mizu-sidebar" aria-label="部落格側欄">
+			{!immersive && <aside class="mizu-sidebar" aria-label="博客侧栏">
 				<SideBar />
-				{siteConfig.toc.enable && headings.length > 0 &&
-					<nav id="toc" class="ink-card toc-card" aria-label="文章目錄">
-						<h2>文章目錄</h2>
-						<div id="toc-inner-wrapper"><TOC {headings} /></div>
-					</nav>
-				}
+			</aside>}
+			{showOutline && <aside class="mizu-outline">
+				<nav id="toc" class="ink-card toc-card" aria-label="文章目录">
+					<h2>文章目录</h2>
+					<TOC {headings} />
+				</nav>
 			</aside>}
 		</div>
-		<div class="mizu-footer-controls"><a class="ink-button" href="#mizu-top" data-no-swup><Icon name="material-symbols:keyboard-arrow-up-rounded" /> 回到頂端</a></div>
+		<div class="mizu-footer-controls"><a class="ink-button" href="#mizu-top" data-no-swup><Icon name="material-symbols:keyboard-arrow-up-rounded" /> 回到顶部</a></div>
 		<Footer />
 	</div>
 </Layout>

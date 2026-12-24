@@ -44,18 +44,18 @@ let links: NavBarLink[] = navBarConfig.links.map(
         </div>
         <div class="flex items-center">
             {profileConfig.avatar && <button type="button" data-ink-portrait class="mizu-mini-portrait md:hidden"
-                title="有些門需要敲三次" aria-label="作者頭像，快速按三次切換里世界">
+                title="有些门需要敲三次" aria-label="作者头像，快速按三次切换里世界">
                 <img src={url(profileConfig.avatar)} alt="" width="28" height="28" />
             </button>}
             <!--<SearchPanel client:load>-->
             <Search client:only="svelte"></Search>
             {!siteConfig.themeColor.fixed && (
-                    <button aria-label="Display Settings" class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="display-settings-switch">
+                    <button aria-label="显示设置" class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="display-settings-switch">
                         <Icon name="material-symbols:palette-outline" class="text-[1.25rem]"></Icon>
                     </button>
             )}
             <LightDarkSwitch client:only="svelte"></LightDarkSwitch>
-            <button aria-label="網站選單" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 md:!hidden" id="nav-menu-switch">
+            <button aria-label="网站选单" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 md:!hidden" id="nav-menu-switch">
                 <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>
             </button>
         </div>

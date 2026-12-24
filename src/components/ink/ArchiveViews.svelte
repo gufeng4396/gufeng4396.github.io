@@ -9,10 +9,10 @@ let stars = false;
 
 <section class="ink-card ink-section">
 	<div class="archive-header">
-		<h1 class="ink-heading">歸檔</h1>
-		<div role="group" aria-label="歸檔視圖">
+		<h1 class="ink-heading">归档</h1>
+		<div role="group" aria-label="归档视图">
 			<button type="button" class="ink-button" aria-pressed={!stars} onclick={() => { stars = false; }}>文章列表</button>
-			<button type="button" class="ink-button" aria-pressed={stars} onclick={() => { stars = true; }}>墨跡星圖 ✦</button>
+			<button type="button" class="ink-button" aria-pressed={stars} onclick={() => { stars = true; }}>墨迹星图 ✦</button>
 		</div>
 	</div>
 	{#if stars}
