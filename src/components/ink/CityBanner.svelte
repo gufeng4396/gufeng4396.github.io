@@ -169,9 +169,10 @@ onMount(() => {
 	}
 	.city-banner.full .city-inner {
 		width: 100%;
-		min-height: calc(100svh - 4.25rem);
+		min-height: 100svh;
 		place-items: center;
 		padding: 4rem var(--page-gutter);
+		padding-top: calc(4rem + var(--mizu-nav-height));
 	}
 	.full .city-scene {
 		position: absolute;
