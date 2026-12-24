@@ -27,7 +27,7 @@ const showOutline = siteConfig.toc.enable && headings.length > 0;
 	<div id="mizu-page" class="transition-swup-fade" data-page-lang={lang?.replace("_", "-") || siteConfig.lang.replace("_", "-")}>
 		{Astro.slots.has("banner") ? <slot name="banner" /> : siteConfig.banner.enable && !immersive &&
 			<CityBanner image={url(siteConfig.banner.src)} full={feed} title={siteConfig.title} subtitle={siteConfig.subtitle} client:load />}
-		<div class:list={["mizu-grid", { "mizu-immersive": immersive, "mizu-with-outline": showOutline }]}>
+		<div class:list={["mizu-grid", { "mizu-feed": feed, "mizu-immersive": immersive, "mizu-with-outline": showOutline }]}>
 			<main id="swup-container" tabindex="-1" aria-labelledby={setOGTypeArticle ? "article-title" : undefined}>
 				<slot />
 			</main>

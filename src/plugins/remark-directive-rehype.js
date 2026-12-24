@@ -1,6 +1,8 @@
 import { h } from "hastscript";
 import { visit } from "unist-util-visit";
 
+const labelColors = new Set(["teal", "blue", "violet", "amber", "red", "pink"]);
+
 export function parseDirectiveNode() {
 	return (tree, { _data }) => {
 		visit(tree, (node) => {
@@ -11,6 +13,15 @@ export function parseDirectiveNode() {
 			) {
 				// biome-ignore lint/suspicious/noAssignInExpressions: <check later>
 				const data = node.data || (node.data = {});
+				if (node.type === "textDirective" && node.name === "label") {
+					const color = node.attributes?.color;
+					data.hName = "mark";
+					data.hProperties = {
+						className: ["ink-tone", "ink-label"],
+						"data-tone": labelColors.has(color) ? color : "default",
+					};
+					return;
+				}
 				node.attributes = node.attributes || {};
 				if (
 					node.children.length > 0 &&

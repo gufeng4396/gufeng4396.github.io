@@ -10,7 +10,6 @@ import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getDir, getPostUrlBySlug } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 import { licenseConfig } from "src/config";
-import ImageWrapper from "@components/misc/ImageWrapper.astro";
 import { profileConfig, siteConfig } from "@/config";
 import legacyPostCovers from "@/legacy-post-covers.json";
 import { getPaperAge, paperLabels } from "@utils/paper-age";
@@ -26,7 +25,7 @@ const firstLevel = Math.min(...allHeadings.map(({ depth }) => depth));
 const headings = allHeadings.filter(({ depth }) => depth < firstLevel + siteConfig.toc.depth);
 const paperDate = new Date(Math.max(entry.data.published.getTime(), entry.data.updated?.getTime() ?? 0));
 const paperAge = getPaperAge(paperDate);
-const legacyCover = (legacyPostCovers as Record<string, string>)[entry.slug];
+const cover = entry.data.image || (legacyPostCovers as Record<string, string>)[entry.slug];
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -50,7 +49,8 @@ const jsonLd = {
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
     <ArticleHero slot="banner"
         title={entry.data.title}
-        cover={legacyCover}
+        cover={cover}
+        coverBasePath={path.join("content/posts/", getDir(entry.id))}
         published={entry.data.published}
         updated={entry.data.updated}
         tags={entry.data.tags}
@@ -69,13 +69,7 @@ const jsonLd = {
                     <nav aria-label="文章目录"><TOC {headings} /></nav>
                 </details>}
 
-                <!-- always show cover as long as it has one -->
-
-                {entry.data.image &&
-                    <ImageWrapper id="post-cover" src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>
-                }
-
-                <Markdown class="mb-6 markdown-content onload-animation">
+                <Markdown class="mb-6 markdown-content">
                     <Content />
                 </Markdown>
 

@@ -1,28 +1,25 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { getPostUrlBySlug } from "@utils/url-utils";
+import type { Page } from "astro";
 import PostCard from "./PostCard.astro";
 
-const { page } = Astro.props;
+interface Props {
+	page: Page<CollectionEntry<"posts">>;
+}
 
-let delay = 0;
-const interval = 50;
+const { page } = Astro.props;
 ---
-<div class="mizu-post-list transition flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] py-1 md:py-0 md:bg-transparent md:gap-4 mb-4">
-    {page.data.map((entry: CollectionEntry<"posts">) => (
-        <PostCard
-                entry={entry}
-                title={entry.data.title}
-                tags={entry.data.tags}
-                category={entry.data.category}
-                published={entry.data.published}
-                updated={entry.data.updated}
-                url={getPostUrlBySlug(entry.slug)}
-                image={entry.data.image}
-                description={entry.data.description}
-                draft={entry.data.draft}
-                class:list="onload-animation"
-                style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
-        ></PostCard>
-    ))}
+
+<div class="mizu-post-list">
+    <div class="mizu-post-cards">
+        {page.data.map((entry) => <PostCard {entry} />)}
+    </div>
 </div>
+
+<style>
+    .mizu-post-list { container-type: inline-size; margin-bottom: 1rem; }
+    .mizu-post-cards { display: grid; gap: clamp(.85rem, 1.4vw, 1.45rem); }
+    @container (min-width: 62rem) {
+        .mizu-post-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+</style>
