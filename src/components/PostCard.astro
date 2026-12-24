@@ -62,7 +62,7 @@ const { remarkPluginFrontmatter } = await entry.render();
         flex-direction: column;
         padding: .2rem .35rem .4rem;
     }
-    h3 { color: var(--ink-fg); line-height: 1.2; font-size: clamp(1.3rem, 1.08rem + .6vw, 1.95rem); font-weight: 700; overflow-wrap: anywhere; }
+    h3 { color: var(--ink-fg); line-height: 1.2; font-size: clamp(1.3rem, 1.08rem + .6vw, 1.95rem); font-weight: 700; overflow-wrap: break-word; text-wrap: pretty; }
     .mizu-post-title::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-large); }
     .mizu-post-title:hover { color: var(--ink-accent); }
     .mizu-post-title:focus-visible::after { outline: 2px solid var(--ink-accent); outline-offset: 2px; }
@@ -72,9 +72,9 @@ const { remarkPluginFrontmatter } = await entry.render();
     .mizu-post-card :global(.mizu-post-meta a) { position: relative; }
     .mizu-post-summary { color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.55; }
     .mizu-post-time { display: flex; align-items: center; gap: .35rem; padding-top: .55rem; margin-top: auto; color: var(--ink-muted); font-size: .8rem; }
-    @container (min-width: 36rem) {
-        .mizu-post-illustrated { grid-template-columns: minmax(9rem, 1fr) minmax(0, 1.9fr); align-content: stretch; }
-        .mizu-post-card :global(.mizu-post-art) { aspect-ratio: auto; min-height: 9.5rem; }
+    @container post-list (min-width: 36rem) {
+        .mizu-post-illustrated { grid-template-columns: clamp(9rem, 30%, 15rem) minmax(0, 1fr); align-content: stretch; }
+        .mizu-post-card :global(.mizu-post-art) { aspect-ratio: auto; min-height: clamp(9.5rem, 12vw, 12rem); }
         .mizu-post-card :global(.mizu-post-art img) { position: absolute; inset: 0; }
     }
 </style>

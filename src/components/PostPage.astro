@@ -17,9 +17,9 @@ const { page } = Astro.props;
 </div>
 
 <style>
-    .mizu-post-list { container-type: inline-size; margin-bottom: 1rem; }
+    .mizu-post-list { container: post-list / inline-size; margin-bottom: 1rem; }
     .mizu-post-cards { display: grid; gap: clamp(.85rem, 1.4vw, 1.45rem); }
-    @container (min-width: 62rem) {
+    @container post-list (min-width: 62rem) {
         .mizu-post-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 </style>
